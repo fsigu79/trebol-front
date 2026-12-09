@@ -1,0 +1,39 @@
+<section id="product-lines-section" class="container-site py-16 lg:py-[62px]">
+  <header id="product-lines-header" class="mx-auto flex max-w-[664px] flex-col items-center gap-3 text-center">
+    <h2 id="product-lines-title" class="heading-1 text-ink">{{ data().title }}</h2>
+    <p id="product-lines-text" class="text-base leading-6 text-muted">{{ data().text }}</p>
+  </header>
+
+  <div id="product-lines-grid" class="mt-[43px] grid gap-8 md:grid-cols-3">
+    @for (column of columns(); track $index) {
+      <div [id]="'product-lines-column-' + ($index + 1)" class="flex flex-col gap-[33px]">
+        @for (line of column; track $index) {
+          @let key = 'product-lines-card-' + (line.name | slug);
+          <a
+            [id]="key"
+            [href]="line.href"
+            class="group relative block overflow-hidden rounded-[14px] bg-placeholder"
+            [class]="column.length > 1 ? 'h-[240px]' : 'h-[320px] md:h-[513px]'"
+          >
+            <img
+              appImgFallback
+              [id]="key + '-image'"
+              [src]="line.image"
+              [alt]="line.name"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div [id]="key + '-overlay'" class="absolute inset-x-0 bottom-0 h-[154px] bg-gradient-to-b from-black/0 to-black/80"></div>
+            <div [id]="key + '-content'" class="absolute bottom-6 left-6 text-white">
+              <h3 [id]="key + '-title'" class="text-xl font-medium leading-[30px] tracking-[-0.15px]">{{ line.name }}</h3>
+              <span [id]="key + '-link'" class="mt-1.5 inline-flex items-center gap-3 pl-[3px] text-sm font-medium leading-6">
+                {{ line.linkLabel }}
+                <i [id]="key + '-icon'" class="ph ph-arrow-right transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+              </span>
+            </div>
+          </a>
+        }
+      </div>
+    }
+  </div>
+</section>

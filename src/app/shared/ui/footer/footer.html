@@ -1,0 +1,91 @@
+<footer id="footer-root">
+  <div id="footer-main" class="bg-sand">
+    <div id="footer-main-container" class="mx-auto grid max-w-[1440px] gap-10 px-4 pb-[46px] pt-11 md:px-12 lg:grid-cols-[1fr_auto] xl:pl-[208px] xl:pr-[236px]">
+      <!-- Marca + redes -->
+      <div id="footer-brand" class="flex flex-col items-center gap-9 lg:w-[206px]">
+        <app-logo id="footer-logo" [height]="98" />
+        <ul id="footer-social" class="flex items-center gap-[30px] text-brand lg:pr-[26px]">
+          @for (s of site.social; track s.label) {
+            <li [id]="'footer-social-item-' + (s.label | slug)">
+              <a
+                [id]="'footer-social-link-' + (s.label | slug)"
+                [href]="s.href"
+                [attr.aria-label]="s.label"
+                target="_blank"
+                rel="noopener"
+                class="-m-2 inline-flex p-2 hover:opacity-70"
+              >
+                <i [id]="'footer-social-icon-' + (s.label | slug)" class="ph-fill text-[22px]" [class]="'ph-' + s.icon"></i>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div id="footer-columns" class="grid grid-cols-2 gap-10 sm:grid-cols-[148px_114px_auto] sm:gap-[77px]">
+        @for (menu of site.footerMenus; track menu.title) {
+          <div [id]="'footer-menu-' + (menu.title | slug)">
+            <h2 [id]="'footer-menu-' + (menu.title | slug) + '-title'" class="-mt-0.5 font-roboto text-lg font-bold leading-[21px] text-black">
+              {{ menu.title }}
+            </h2>
+            <ul [id]="'footer-menu-' + (menu.title | slug) + '-list'" class="mt-[13px]">
+              @for (link of menu.links; track link.label) {
+                <li [id]="'footer-menu-' + (menu.title | slug) + '-item-' + (link.label | slug)">
+                  <a
+                    [id]="'footer-menu-' + (menu.title | slug) + '-link-' + (link.label | slug)"
+                    [routerLink]="link.path"
+                    [fragment]="link.fragment"
+                    [queryParams]="link.query"
+                    class="text-sm leading-6 text-ink hover:text-brand max-md:inline-block max-md:py-1 md:block"
+                  >{{ link.label }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        <div id="footer-contact" class="col-span-2 sm:col-span-1">
+          <h2 id="footer-contact-title" class="-mt-0.5 font-roboto text-lg font-bold leading-[21px] text-black">Contact</h2>
+          <ul id="footer-contact-list" class="mt-[14px] flex flex-col gap-1.5 text-sm leading-6 text-ink">
+            <li id="footer-contact-item-whatsapp">
+              <a id="footer-contact-link-whatsapp" [href]="site.contact.whatsapp" target="_blank" rel="noopener" class="flex items-center gap-[11px] hover:text-brand">
+                <i id="footer-contact-icon-whatsapp" class="ph ph-whatsapp-logo text-2xl text-brand"></i>{{ site.contact.phone }}
+              </a>
+            </li>
+            <li id="footer-contact-item-email">
+              <a id="footer-contact-link-email" [href]="'mailto:' + site.contact.email" class="flex items-center gap-[11px] hover:text-brand">
+                <i id="footer-contact-icon-email" class="ph ph-envelope text-2xl text-brand"></i>{{ site.contact.email }}
+              </a>
+            </li>
+            <li id="footer-contact-item-location" class="flex items-center gap-[11px]">
+              <i id="footer-contact-icon-location" class="ph ph-map-pin text-2xl text-brand"></i>{{ site.contact.location }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-bottom" class="bg-brand">
+    <div id="footer-bottom-container" class="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-4 pb-[7px] pt-[11px] md:flex-row md:px-[101px] lg:pr-[82px]">
+      <p id="footer-copyright" class="text-sm leading-6 text-white">
+        Copyright © {{ year }} Trebol Roses ·
+        <a id="footer-privacy-link" href="#privacy" class="hover:underline">Privacy Policy</a> ·
+        <a id="footer-terms-link" href="#terms" class="hover:underline">Terms of Use</a>
+      </p>
+      <ul id="footer-badges" class="flex items-center gap-[17px]">
+        @for (badge of site.badges; track badge.name) {
+          <li [id]="'footer-badge-' + (badge.name | slug)" class="h-[65px]" [style.width.px]="badge.width">
+            <img
+              appImgFallback
+              [id]="'footer-badge-' + (badge.name | slug) + '-image'"
+              [src]="badge.image"
+              [alt]="badge.name"
+              class="h-full w-full object-contain"
+            />
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

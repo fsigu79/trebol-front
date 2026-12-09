@@ -1,0 +1,50 @@
+<section id="best-sellers-section" aria-labelledby="best-sellers-title" class="container-site pb-16 lg:pb-[62px]">
+  <header id="best-sellers-header" class="flex items-center justify-between">
+    <h2 id="best-sellers-title" class="text-[28px] font-medium leading-[30px] tracking-[-0.2px] text-ink md:text-[36px]">
+      {{ data().title }}
+    </h2>
+    <div id="best-sellers-controls" class="flex items-center gap-[18px]">
+      <a id="best-sellers-view-all" [href]="data().viewAll.href" class="text-base leading-6 text-ink hover:text-brand">
+        {{ data().viewAll.label }}
+      </a>
+      <div id="best-sellers-arrows" class="flex items-center gap-[13px]">
+        <button id="best-sellers-prev" type="button" aria-label="Previous" [disabled]="atStart()" (click)="scroll(-1)"
+          class="-m-1.5 p-1.5 text-[#0a0a0a] disabled:text-divider">
+          <i id="best-sellers-prev-icon" class="ph ph-arrow-left"></i>
+        </button>
+        <button id="best-sellers-next" type="button" aria-label="Next" [disabled]="atEnd()" (click)="scroll(1)"
+          class="-m-1.5 p-1.5 text-[#0a0a0a] disabled:text-divider">
+          <i id="best-sellers-next-icon" class="ph ph-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <ul
+    #track
+    id="best-sellers-track"
+    (scroll)="onScroll()"
+    class="no-scrollbar mt-10 grid snap-x snap-mandatory auto-cols-[75%] grid-flow-col gap-6 overflow-x-auto sm:auto-cols-[calc((100%-24px)/2)] lg:auto-cols-[calc((100%-180px)/4)] lg:gap-[60px]"
+  >
+    @for (product of data().products; track $index) {
+      @let key = 'best-sellers-card-' + (product.name | slug);
+      <li [id]="key" class="snap-start">
+        <a [id]="key + '-link'" [href]="product.href" class="group block overflow-hidden rounded border border-line bg-white">
+          <div [id]="key + '-media'" class="flex h-[302px] items-center justify-center border-b border-line bg-[#f5f5f5] p-4">
+            <img
+              appImgFallback
+              [id]="key + '-image'"
+              [src]="product.image"
+              [alt]="product.name"
+              loading="lazy"
+              class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <h3 [id]="key + '-title'" class="flex h-[61px] items-center justify-center text-base font-medium text-black">
+            {{ product.name }}
+          </h3>
+        </a>
+      </li>
+    }
+  </ul>
+</section>

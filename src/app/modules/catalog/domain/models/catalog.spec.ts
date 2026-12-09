@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'vitest';
+import { CatalogProduct, EMPTY_QUERY, buildCatalogPage, pageWindow, parseCatalogQuery, toQueryParams } from './catalog';
+
+const red = { id: 'c1', name: 'Red', hex: '#A50E0E' };
+const white = { id: 'c2', name: 'White', hex: '#FFFFFF' };
+const pink = { id: 'c3', name: 'Pink', hex: '#F4A6C6' };
+const cm = (label: string) => ({ id: label, label, detail: null });
+
+const product = (name: string, extra: Partial<CatalogProduct> = {}): CatalogProduct => ({
+  id: name,
+  name,
+  imageUrl: `${name}.png`,
+  isBestSeller: false,
+  category: { id: 'k1', name: 'Fresh-Cut Roses' },
+  colors: [red],
+  stemLengths: [cm('50 CM')],
+  ...extra,
+});
+
+const products = [
+  product('Cupid Love', { colors: [red, white, pink], stemLengths: [cm('50 CM'), cm('60 CM')] }),
+  product('Bouquet Joy', { category: { id: 'k2', name: 'Bouquets' }, colors: [pink], isBestSeller: true }),
+  product('Alba', { colors: [white], stemLengths: [cm('100 CM'), cm('60 CM')] }),
+];
+const categories = [{ name: 'Fresh-Cut Roses' }, { name: 'Bouquets' }];
+
+describe('parseCatalogQuery / toQueryParams', () => {
+  it('lee la URL e ignora valores inválidos', () => {
+    expect(parseCatalogQuery({ category: 'bouquets', color: 'red, pink,red', length: '', sort: 'x', page: '-2' })).toEqual({
+      category: 'bouquets',
+      colors: ['red', 'pink'],
+      lengths: [],
+      sort: 'best-sellers',
+      page: 1,
+    });
+    expect(parseCatalogQuery({ sort: 'name-desc', page: '3' })).toMatchObject({ sort: 'name-desc', page: 3 });
+  });
+
+  it('omite los valores por defecto y es reversible', () => {
+    expect(toQueryParams(EMPTY_QUERY)).toEqual({ category: null, color: null, length: null, sort: null, page: null });
+    const q = { category: 'bouquets', colors: ['red', 'pink'], lengths: ['50-cm'], sort: 'name-asc' as const, page: 2 };
+    expect(parseCatalogQuery(toQueryParams(q))).toEqual(q);
+  });
+});
+
+describe('buildCatalogPage', () => {
+  it('sin filtros: best sellers primero, luego el orden del admin', () => {
+    const page = buildCatalogPage(products, categories, EMPTY_QUERY);
+    expect(page.products.map((p) => p.name)).toEqual(['Bouquet Joy', 'Cupid Love', 'Alba']);
+    expect(page).toMatchObject({ total: 3, from: 1, to: 3, page: 1, pageCount: 1, categoryName: null, hasFilters: false });
+  });
+
+  it('ordena por nombre', () => {
+    const asc = buildCatalogPage(products, categories, { ...EMPTY_QUERY, sort: 'name-asc' });
+    expect(asc.products.map((p) => p.name)).toEqual(['Alba', 'Bouquet Joy', 'Cupid Love']);
+    const desc = buildCatalogPage(products, categories, { ...EMPTY_QUERY, sort: 'name-desc' });
+    expect(desc.products.map((p) => p.name)).toEqual(['Cupid Love', 'Bouquet Joy', 'Alba']);
+  });
+
+  it('filtra por categoría, color y largo, y cuenta cada filtro con los demás aplicados', () => {
+    const page = buildCatalogPage(products, categories, { ...EMPTY_QUERY, category: 'fresh-cut-roses', colors: ['white'] });
+    expect(page.products.map((p) => p.name)).toEqual(['Cupid Love', 'Alba']);
+    expect(page.categoryName).toBe('Fresh-Cut Roses');
+    expect(page.categories.find((c) => c.selected)?.slug).toBe('fresh-cut-roses');
+    // Colores: dentro de la categoría, sin el filtro de color
+    // (más productos primero; empate por nombre)
+    expect(page.colors.map((c) => [c.slug, c.count, c.selected])).toEqual([
+      ['white', 2, true],
+      ['pink', 1, false],
+      ['red', 1, false],
+    ]);
+    // Largos: categoría + color white, orden natural (50 < 60 < 100)
+    expect(page.lengths.map((l) => [l.label, l.count])).toEqual([
+      ['50 CM', 1],
+      ['60 CM', 2],
+      ['100 CM', 1],
+    ]);
+  });
+
+  it('un filtro elegido sin productos sigue visible con 0, para poder quitarlo', () => {
+    const page = buildCatalogPage(products, categories, { ...EMPTY_QUERY, category: 'bouquets', colors: ['white'] });
+    expect(page.total).toBe(0);
+    expect(page.from).toBe(0);
+    expect(page.colors.find((c) => c.slug === 'white')).toMatchObject({ count: 0, selected: true, hex: '#FFFFFF' });
+  });
+
+  it('pagina y corrige una página fuera de rango', () => {
+    const many = Array.from({ length: 35 }, (_, i) => product(`P${i + 1}`));
+    const second = buildCatalogPage(many, categories, { ...EMPTY_QUERY, page: 2 });
+    expect(second).toMatchObject({ page: 2, pageCount: 3, from: 17, to: 32, total: 35 });
+    const tooFar = buildCatalogPage(many, categories, { ...EMPTY_QUERY, page: 9 });
+    expect(tooFar).toMatchObject({ page: 3, from: 33, to: 35 });
+  });
+});
+
+describe('pageWindow', () => {
+  it('muestra todas si son pocas', () => {
+    expect(pageWindow(1, 5)).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('abrevia con puntos suspensivos', () => {
+    expect(pageWindow(1, 68)).toEqual([1, 2, 3, null, 67, 68]);
+    expect(pageWindow(30, 68)).toEqual([1, 2, null, 29, 30, 31, null, 67, 68]);
+    expect(pageWindow(68, 68)).toEqual([1, 2, null, 67, 68]);
+  });
+});

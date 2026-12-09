@@ -1,0 +1,124 @@
+<header id="header-bar" class="border-b border-line bg-white/95 backdrop-blur">
+  <div id="header-container" class="relative mx-auto flex h-[74px] max-w-[1440px] items-center justify-between px-4 md:px-[67px] xl:pr-[47px]">
+    <a id="header-logo-link" routerLink="/" aria-label="Trebol Roses - Home" class="flex">
+      <app-logo id="header-logo" [height]="74" />
+    </a>
+
+    <!-- En xl el menú va centrado en la página, como en el diseño -->
+    <nav id="header-nav" aria-label="Main" class="hidden lg:block xl:absolute xl:left-1/2 xl:w-max xl:-translate-x-1/2">
+      <ul id="header-nav-list" class="flex items-center gap-1 xl:gap-[5px]">
+        @for (item of nav; track item.label) {
+          @let navKey = 'header-nav-item-' + (item.label | slug);
+          @if (item.submenu === 'products' && productsMenu().length) {
+            <!-- Submenú "Products": se abre con el mouse encima, con clic o con Enter/Espacio; Escape lo cierra -->
+            <li
+              [id]="navKey"
+              class="relative xl:nth-3:mx-[20px]"
+              (mouseenter)="submenuOpen.set(true)"
+              (mouseleave)="submenuOpen.set(false)"
+              (focusout)="closeIfFocusLeaves($event)"
+              (keydown.escape)="closeSubmenu(trigger)"
+            >
+              <button
+                #trigger
+                [id]="'header-nav-link-' + (item.label | slug)"
+                type="button"
+                class="block px-6 py-4 text-base font-medium leading-6 hover:text-brand"
+                [class.text-brand]="submenuOpen() || onCatalog()"
+                [class.text-black]="!submenuOpen() && !onCatalog()"
+                [attr.aria-expanded]="submenuOpen()"
+                aria-controls="header-products-menu"
+                (click)="submenuOpen.set(true)"
+              >{{ item.label }}</button>
+              @if (submenuOpen()) {
+                <!-- El padding superior cubre el espacio hasta el borde del header, para no cerrarse al bajar el mouse -->
+                <div id="header-products-menu" class="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-[11px]">
+                  <div id="header-products-menu-panel" class="relative min-w-[214px] border border-line bg-white px-[35px] py-[17px] shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+                    <span id="header-products-menu-caret" aria-hidden="true" class="absolute -top-[9px] left-1/2 size-4 -translate-x-1/2 rotate-45 border-l border-t border-line bg-white"></span>
+                    <ul id="header-products-menu-list">
+                      @for (link of productsMenu(); track link.label) {
+                        <li [id]="'header-products-menu-item-' + (link.label | slug)">
+                          <a
+                            [id]="'header-products-menu-link-' + (link.label | slug)"
+                            [routerLink]="catalogPath"
+                            [queryParams]="{ category: link.category }"
+                            class="block whitespace-nowrap py-[5px] text-base leading-6 text-black hover:text-brand"
+                            (click)="submenuOpen.set(false)"
+                          >{{ link.label }}</a>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+              }
+            </li>
+          } @else {
+            <li [id]="navKey" class="xl:nth-3:mx-[20px]">
+              <a
+                [id]="'header-nav-link-' + (item.label | slug)"
+                [routerLink]="item.path"
+                [fragment]="item.fragment"
+                class="block px-6 py-4 text-base font-medium leading-6 text-black hover:text-brand"
+              >{{ item.label }}</a>
+            </li>
+          }
+        }
+      </ul>
+    </nav>
+
+    <div id="header-actions" class="flex items-center gap-[19px] text-brand">
+      <button id="header-search-button" type="button" aria-label="Search" class="-m-2 p-2 hover:opacity-70">
+        <i id="header-search-icon" class="ph ph-magnifying-glass text-[22px]"></i>
+      </button>
+      <a id="header-quote-link" routerLink="/" fragment="closing" aria-label="Quote list" class="hover:opacity-70">
+        <i id="header-quote-icon" class="ph ph-clipboard-text text-2xl"></i>
+      </a>
+      <button
+        id="header-menu-toggle"
+        type="button"
+        class="lg:hidden text-black"
+        [attr.aria-expanded]="open()"
+        aria-controls="header-mobile-nav"
+        [attr.aria-label]="open() ? 'Close menu' : 'Open menu'"
+        (click)="toggle()"
+      >
+        <i id="header-menu-toggle-icon" class="ph text-2xl" [class.ph-list]="!open()" [class.ph-x]="open()"></i>
+      </button>
+    </div>
+  </div>
+
+  @if (open()) {
+    <nav id="header-mobile-nav" aria-label="Main" class="border-t border-line bg-white lg:hidden">
+      <ul id="header-mobile-nav-list" class="flex flex-col px-4 py-2">
+        @for (item of nav; track item.label) {
+          <li [id]="'header-mobile-nav-item-' + (item.label | slug)">
+            <a
+              [id]="'header-mobile-nav-link-' + (item.label | slug)"
+              [routerLink]="item.path"
+              [fragment]="item.fragment"
+              class="block py-3 font-medium"
+              [class.text-brand]="item.submenu === 'products' && onCatalog()"
+              [class.text-black]="item.submenu !== 'products' || !onCatalog()"
+              (click)="open.set(false)"
+            >{{ item.label }}</a>
+            @if (item.submenu === 'products' && productsMenu().length > 1) {
+              <ul [id]="'header-mobile-nav-sublist-' + (item.label | slug)" class="mb-2 border-l border-line pl-4">
+                @for (link of productsMenu().slice(1); track link.label) {
+                  <li [id]="'header-mobile-products-item-' + (link.label | slug)">
+                    <a
+                      [id]="'header-mobile-products-link-' + (link.label | slug)"
+                      [routerLink]="catalogPath"
+                      [queryParams]="{ category: link.category }"
+                      class="block py-2 text-sm text-ink hover:text-brand"
+                      (click)="open.set(false)"
+                    >{{ link.label }}</a>
+                  </li>
+                }
+              </ul>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+</header>
