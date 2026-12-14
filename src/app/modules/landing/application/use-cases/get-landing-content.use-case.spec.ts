@@ -214,20 +214,26 @@ describe('GetLandingContentUseCase', () => {
 
   describe('best sellers (productos)', () => {
     const noSlides = new FakeHeroes([]);
-    const product = (name: string): ManagedProduct => ({
+    const product = (name: string, category: string | null = null): ManagedProduct => ({
       id: name,
+      slug: name.toLowerCase(),
       name,
+      category,
       imageUrl: `http://x/${name}.png`,
       images: [`http://x/${name}.png`, `http://x/${name}-2.png`],
     });
 
-    it('muestra los productos del admin, en su orden, con su foto principal', async () => {
-      const content = await run(noSlides, noManagedLines, new FakeProducts([product('Freedom'), product('Brighton')]));
+    it('muestra los productos del admin, en su orden, con su foto principal y enlace a su detalle', async () => {
+      const content = await run(
+        noSlides,
+        noManagedLines,
+        new FakeProducts([product('Freedom', 'Fresh-Cut Roses'), product('Brighton')]),
+      );
       expect(content.bestSellers).toEqual({
         ...defaultBestSellers,
         products: [
-          { name: 'Freedom', image: 'http://x/Freedom.png', href: '#product-lines' },
-          { name: 'Brighton', image: 'http://x/Brighton.png', href: '#product-lines' },
+          { name: 'Freedom', image: 'http://x/Freedom.png', href: '/fresh-cut-roses/freedom' },
+          { name: 'Brighton', image: 'http://x/Brighton.png', href: '/shop-all/brighton' },
         ],
       });
     });

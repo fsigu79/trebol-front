@@ -33,6 +33,16 @@ body {
     @apply mx-auto w-full max-w-site px-4 md:px-6 xl:px-0;
   }
 
+  /* Formulario de cotización (/quote) */
+  .quote-input {
+    @apply block h-[42px] w-full rounded border border-ink bg-white px-[11px] text-sm leading-6 text-black placeholder:text-[#a1a1aa] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand;
+  }
+  .quote-input-invalid {
+    @apply border-[#c0392b];
+  }
+  .quote-error {
+    @apply mt-1.5 text-xs leading-[18px] text-[#c0392b];
+  }
   /* Botones: Label/Label-1/SemiBold — 15px / 22px, radio 2px. Uso: class="btn btn-primary" */
   .btn {
     @apply inline-flex h-[54px] items-center justify-center rounded-[2px] border px-6 text-[15px] leading-[22px] font-semibold tracking-[-0.18px] transition-colors;
@@ -60,4 +70,21 @@ body {
   .title-2 {
     @apply font-display text-[28px] leading-[1.3] tracking-[-0.8px] md:text-[36px] md:leading-[48px];
   }
+}
+
+/* Fila con scroll horizontal sin barra visible (galería de miniaturas, carruseles). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* El prefijo del teléfono va dentro del recuadro del número: sin borde propio.
+   Fuera de @layer para ganarle a las utilidades del botón del selector. */
+.quote-dial > button {
+  height: 2.5rem;
+  border-width: 0;
+  border-radius: 0.25rem 0 0 0.25rem;
+  outline-offset: -2px;
 }

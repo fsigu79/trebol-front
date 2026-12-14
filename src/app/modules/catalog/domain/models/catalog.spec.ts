@@ -8,6 +8,7 @@ const cm = (label: string) => ({ id: label, label, detail: null });
 
 const product = (name: string, extra: Partial<CatalogProduct> = {}): CatalogProduct => ({
   id: name,
+  slug: name.toLowerCase().replace(/\s+/g, '-'),
   name,
   imageUrl: `${name}.png`,
   isBestSeller: false,
@@ -27,6 +28,7 @@ const categories = [{ name: 'Fresh-Cut Roses' }, { name: 'Bouquets' }];
 describe('parseCatalogQuery / toQueryParams', () => {
   it('lee la URL e ignora valores inválidos', () => {
     expect(parseCatalogQuery({ category: 'bouquets', color: 'red, pink,red', length: '', sort: 'x', page: '-2' })).toEqual({
+      search: '',
       category: 'bouquets',
       colors: ['red', 'pink'],
       lengths: [],
@@ -37,8 +39,8 @@ describe('parseCatalogQuery / toQueryParams', () => {
   });
 
   it('omite los valores por defecto y es reversible', () => {
-    expect(toQueryParams(EMPTY_QUERY)).toEqual({ category: null, color: null, length: null, sort: null, page: null });
-    const q = { category: 'bouquets', colors: ['red', 'pink'], lengths: ['50-cm'], sort: 'name-asc' as const, page: 2 };
+    expect(toQueryParams(EMPTY_QUERY)).toEqual({ q: null, category: null, color: null, length: null, sort: null, page: null });
+    const q = { search: 'red roses', category: 'bouquets', colors: ['red', 'pink'], lengths: ['50-cm'], sort: 'name-asc' as const, page: 2 };
     expect(parseCatalogQuery(toQueryParams(q))).toEqual(q);
   });
 });
@@ -102,5 +104,27 @@ describe('pageWindow', () => {
     expect(pageWindow(1, 68)).toEqual([1, 2, 3, null, 67, 68]);
     expect(pageWindow(30, 68)).toEqual([1, 2, null, 29, 30, 31, null, 67, 68]);
     expect(pageWindow(68, 68)).toEqual([1, 2, null, 67, 68]);
+  });
+});
+
+describe('buildCatalogPage con búsqueda (?q=)', () => {
+  it('filtra por el texto, y los conteos de filtros la respetan', () => {
+    const all = buildCatalogPage(products, categories, EMPTY_QUERY);
+    const page = buildCatalogPage(products, categories, { ...EMPTY_QUERY, search: products[0].name });
+    expect(page.search).toBe(products[0].name);
+    expect(page.total).toBeGreaterThan(0);
+    expect(page.total).toBeLessThanOrEqual(all.total);
+    expect(page.products[0].name).toBe(products[0].name);
+    const colorTotal = page.colors.reduce((n, c) => n + c.count, 0);
+    expect(colorTotal).toBeLessThanOrEqual(all.colors.reduce((n, c) => n + c.count, 0));
+  });
+
+  it('sin coincidencias, vacío; con espacios solamente, sin búsqueda', () => {
+    expect(buildCatalogPage(products, categories, { ...EMPTY_QUERY, search: 'zzzz' }).total).toBe(0);
+    expect(buildCatalogPage(products, categories, { ...EMPTY_QUERY, search: '   ' }).search).toBeNull();
+  });
+
+  it('lee ?q= recortando espacios', () => {
+    expect(parseCatalogQuery({ q: '  red   roses ' }).search).toBe('red roses');
   });
 });

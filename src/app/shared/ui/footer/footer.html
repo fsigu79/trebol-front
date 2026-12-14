@@ -70,8 +70,8 @@
     <div id="footer-bottom-container" class="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-4 pb-[7px] pt-[11px] md:flex-row md:px-[101px] lg:pr-[82px]">
       <p id="footer-copyright" class="text-sm leading-6 text-white">
         Copyright © {{ year }} Trebol Roses ·
-        <a id="footer-privacy-link" href="#privacy" class="hover:underline">Privacy Policy</a> ·
-        <a id="footer-terms-link" href="#terms" class="hover:underline">Terms of Use</a>
+        <a id="footer-privacy-link" routerLink="/privacy-policy" class="hover:underline">Privacy Policy</a> ·
+        <a id="footer-terms-link" routerLink="/terms-of-use" class="hover:underline">Terms of Use</a>
       </p>
       <ul id="footer-badges" class="flex items-center gap-[17px]">
         @for (badge of site.badges; track badge.name) {

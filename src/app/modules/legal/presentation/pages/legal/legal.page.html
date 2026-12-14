@@ -1,0 +1,42 @@
+@if (document.value(); as d) {
+  @let prefix = kind();
+  <app-page-banner [id]="prefix + '-banner'" [prefix]="prefix + '-banner'" [title]="d.banner.title" [subtitle]="d.banner.subtitle" [image]="d.banner.image" />
+
+  <article [id]="prefix + '-content'" [attr.aria-labelledby]="prefix + '-banner-title'"
+    class="mx-auto max-w-[1062px] px-4 pb-16 pt-12 text-sm leading-5 text-black md:pb-[90px] md:pt-[104px]">
+    <p [id]="prefix + '-updated'"><span class="font-semibold">Last updated:</span> {{ d.lastUpdated }}</p>
+
+    @for (section of d.sections; track section.title; let i = $index) {
+      @let key = prefix + '-' + (section.title | slug);
+      <section [id]="key" [attr.aria-labelledby]="key + '-title'" class="mt-5">
+        <h2 [id]="key + '-title'" class="text-base font-semibold leading-5">{{ i + 1 }}. {{ section.title }}</h2>
+        @for (block of section.blocks; track $index) {
+          @if (block.kind === 'paragraph') {
+            <p>
+              @for (line of block.lines; track $index; let firstLine = $first) {
+                @if (!firstLine) {<br />}
+                <ng-container *ngTemplateOutlet="text; context: { $implicit: line }" />
+              }
+            </p>
+          } @else {
+            <ul class="list-disc pl-5 marker:text-black">
+              @for (item of block.items; track $index) {
+                <li><ng-container *ngTemplateOutlet="text; context: { $implicit: item }" /></li>
+              }
+            </ul>
+          }
+        }
+      </section>
+    }
+  </article>
+}
+
+<!-- Una línea: texto y enlaces (a páginas del sitio con routerLink; los demás, href) -->
+<ng-template #text let-line>
+  @for (part of line; track $index) {
+    @if (!part.href) {{{ part.text }}}
+    @else if (part.href.startsWith('/')) {<a [routerLink]="part.href" class="underline hover:text-brand">{{ part.text }}</a>}
+    @else if (part.href.startsWith('http')) {<a [href]="part.href" target="_blank" rel="noopener" class="underline hover:text-brand">{{ part.text }}</a>}
+    @else {<a [href]="part.href" class="underline hover:text-brand">{{ part.text }}</a>}
+  }
+</ng-template>

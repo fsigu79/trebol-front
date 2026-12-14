@@ -1,5 +1,6 @@
 import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
 import { GetCatalogUseCase } from '../application/use-cases/get-catalog.use-case';
+import { GetProductDetailUseCase } from '../application/use-cases/get-product-detail.use-case';
 import { GetProductsMenuUseCase } from '../application/use-cases/get-products-menu.use-case';
 import { CatalogProductsRepository } from '../domain/ports/catalog-products.repository';
 import { CategoriesRepository } from '../domain/ports/categories.repository';
@@ -21,6 +22,11 @@ export function provideCatalog(): EnvironmentProviders {
       useFactory: (products: CatalogProductsRepository, categories: CategoriesRepository) =>
         new GetCatalogUseCase(products, categories),
       deps: [CatalogProductsRepository, CategoriesRepository],
+    },
+    {
+      provide: GetProductDetailUseCase,
+      useFactory: (products: CatalogProductsRepository) => new GetProductDetailUseCase(products),
+      deps: [CatalogProductsRepository],
     },
   ]);
 }

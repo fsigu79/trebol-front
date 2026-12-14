@@ -1,0 +1,200 @@
+@let p = product.value();
+
+@if (p === null) {
+  <!-- Ya no está publicado (o nunca existió): la misma 404 del sitio -->
+  <app-not-found />
+} @else {
+<div id="product-detail-container" class="mx-auto max-w-[1440px] px-4 pb-16 md:px-12 lg:pb-[130px] xl:pl-[112px] xl:pr-[108px]">
+  @if (p) {
+    <!-- Migas: Home > Categoría > Producto -->
+    <nav id="product-breadcrumb" aria-label="Breadcrumb" class="mt-6 md:mt-[71px] xl:pl-[37px]">
+      <ol id="product-breadcrumb-list" class="flex flex-wrap items-center text-xs font-medium leading-[22px]">
+        <li id="product-breadcrumb-home" class="flex items-center">
+          <a id="product-breadcrumb-home-link" routerLink="/" class="text-[#9f9f94] hover:text-brand">Home</a>
+          <span aria-hidden="true" class="ml-0.5 mr-2.5 flex size-5 items-center justify-center text-[#9f9f94]"><i class="ph ph-caret-right text-xs"></i></span>
+        </li>
+        <li id="product-breadcrumb-category" class="flex items-center">
+          <a id="product-breadcrumb-category-link" [routerLink]="catalogPath" [queryParams]="categoryQuery()" class="text-[#9f9f94] hover:text-brand">
+            {{ p.category?.name ?? 'All Products' }}
+          </a>
+          <span aria-hidden="true" class="ml-0.5 mr-2.5 flex size-5 items-center justify-center text-ink"><i class="ph ph-caret-right text-xs"></i></span>
+        </li>
+        <li id="product-breadcrumb-current" aria-current="page" class="text-black">{{ p.name }}</li>
+      </ol>
+    </nav>
+
+    <div id="product-layout" class="mt-6 grid gap-10 md:mt-[42px] lg:grid-cols-[minmax(0,585px)_minmax(0,588px)] lg:justify-between xl:gap-x-[47px]">
+      <!-- Galería -->
+      <section id="product-gallery" aria-label="Photos" class="min-w-0">
+        <div id="product-gallery-main" class="mx-auto flex xl:ml-[37px] aspect-square w-full max-w-[513px] items-center justify-center overflow-hidden bg-[#f5f5f5]">
+          @if (p.images[selected()]; as image) {
+            <img appImgFallback id="product-gallery-main-image" [src]="image.url" [alt]="p.name" class="size-full object-contain" />
+          }
+        </div>
+
+        @if (p.images.length > 1) {
+          <div id="product-gallery-strip" class="mt-[19px] flex items-center gap-1">
+            <button id="product-gallery-prev" type="button" aria-label="Previous photo" class="-m-1 shrink-0 p-1 text-[#1d1b20] disabled:text-[#aeaeb2]"
+              [disabled]="selected() === 0" (click)="select(selected() - 1)">
+              <i class="ph ph-caret-left text-sm"></i>
+            </button>
+            <ul id="product-gallery-thumbs" class="no-scrollbar mx-auto flex max-w-[532px] flex-1 gap-[3px] overflow-x-auto">
+              @for (image of p.images; track image.id; let i = $index) {
+                <li #thumb class="shrink-0">
+                  <button
+                    [id]="'product-gallery-thumb-' + image.id"
+                    type="button"
+                    class="flex h-[109px] w-[104px] items-center justify-center transition-colors hover:bg-[#ececec]"
+                    [class.bg-[#d9d9d9]]="i === selected()"
+                    [attr.aria-label]="'Photo ' + (i + 1) + ' of ' + p.images.length"
+                    [attr.aria-current]="i === selected() ? 'true' : null"
+                    (click)="select(i)"
+                  >
+                    <img appImgFallback [src]="image.url" alt="" loading="lazy" class="size-[90px] bg-[#f5f5f5] object-cover" />
+                  </button>
+                </li>
+              }
+            </ul>
+            <button id="product-gallery-next" type="button" aria-label="Next photo" class="-m-1 shrink-0 p-1 text-[#1d1b20] disabled:text-[#aeaeb2]"
+              [disabled]="selected() === p.images.length - 1" (click)="select(selected() + 1)">
+              <i class="ph ph-caret-right text-sm"></i>
+            </button>
+          </div>
+        }
+      </section>
+
+      <!-- Información -->
+      <section id="product-info" aria-labelledby="product-title" class="min-w-0">
+        <h1 id="product-title" class="font-display text-[28px] font-medium uppercase leading-8 text-ink md:text-[32px]">{{ p.name }}</h1>
+        @if (p.subtitle) {
+          <p id="product-subtitle" class="mt-2.5 text-lg font-medium leading-[30px] tracking-[-0.15px] text-black md:text-xl">{{ p.subtitle }}</p>
+        }
+        <hr id="product-title-rule" aria-hidden="true" class="mt-3 w-[82px] border-0 border-t border-brand" />
+        @if (paragraphs().length) {
+          <div id="product-description" class="mt-4 flex max-w-[578px] flex-col gap-3 text-sm leading-6 text-black">
+            @for (paragraph of paragraphs(); track $index) {
+              <p>{{ paragraph }}</p>
+            }
+          </div>
+        }
+
+        <div id="product-options" class="mt-5 flex flex-col gap-[30px]">
+          @if (p.colors.length) {
+            <section id="product-colors" aria-labelledby="product-colors-title" class="rounded border border-line px-[22px] pb-6 pt-[13px]">
+              <h2 id="product-colors-title" class="text-base font-medium leading-6 text-black">Available colors</h2>
+              <ul id="product-colors-list" class="mt-3 flex flex-wrap gap-[7px] pl-[13px]">
+                @for (c of p.colors; track c.id) {
+                  <li [id]="'product-color-' + (c.name | slug)" class="flex w-20 flex-col items-center">
+                    <span aria-hidden="true" class="size-8 rounded-full border border-line" [style.background-color]="c.hex"></span>
+                    <span class="mt-4 text-center text-xs font-semibold leading-[14px] text-black">{{ c.name }}</span>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+
+          @if (p.stemLengths.length) {
+            <section id="product-lengths" aria-labelledby="product-lengths-title" class="rounded border border-line px-[22px] pb-10 pt-[13px]">
+              <h2 id="product-lengths-title" class="text-base font-medium leading-6 text-black">Available Stem Lengths</h2>
+              <ul id="product-lengths-list" class="mt-[18px] grid grid-cols-3 gap-y-6 sm:flex sm:flex-wrap sm:gap-x-[27px] sm:pl-[19px]">
+                @for (l of p.stemLengths; track l.id) {
+                  <li [id]="'product-length-' + (l.label | slug)" class="flex flex-col items-center sm:w-20">
+                    <i aria-hidden="true" class="ph ph-flower-tulip text-[34px] leading-none text-black"></i>
+                    <span class="mt-3 text-center text-xs leading-[14px] text-black">
+                      <span class="block font-semibold">{{ l.label }}</span>
+                      @if (l.detail) {
+                        <span class="block">{{ l.detail }}</span>
+                      }
+                    </span>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+
+          @if (p.boxes.length) {
+            <section id="product-packing" aria-labelledby="product-packing-title" class="rounded border border-line px-[22px] pb-[38px] pt-[13px]">
+              <h2 id="product-packing-title" class="text-base font-medium leading-6 text-black">Available Packing</h2>
+              <ul id="product-packing-list" class="mt-5 grid grid-cols-2 gap-y-6 sm:flex sm:flex-wrap sm:gap-x-14 sm:pl-[19px]">
+                @for (b of p.boxes; track $index) {
+                  <li [id]="'product-box-' + (b.name + ' ' + b.stemsPerBox | slug)" class="flex flex-col items-center sm:w-20">
+                    <i aria-hidden="true" class="ph ph-package text-[30px] leading-none text-black"></i>
+                    <span class="mt-4 text-center text-xs leading-[14px] text-black">
+                      <span class="block whitespace-nowrap font-semibold">{{ b.name }}</span>
+                      @if (b.detail) {
+                        <span class="block whitespace-nowrap">{{ b.detail }}</span>
+                      }
+                    </span>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        </div>
+
+        @if (p.specs.length) {
+          <table id="product-specs" class="mt-[30px] w-full table-fixed border-collapse text-black">
+            <colgroup>
+              <col class="w-[48.2%]" />
+              <col />
+            </colgroup>
+            <thead>
+              <tr class="h-[35px] bg-[#9f9f94] text-[10px] font-semibold uppercase leading-3 text-white">
+                <th scope="col" class="font-semibold">Detail</th>
+                <th scope="col" class="font-semibold">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of p.specs; track $index) {
+                <tr class="h-9">
+                  <th scope="row" class="border border-[#dedcda] bg-white px-3.5 text-left text-[11px] font-normal leading-[13px]">{{ s.label }}</th>
+                  <td class="border border-[#dedcda] bg-sand px-3 text-center text-[10px] font-semibold leading-3">{{ s.value }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+
+        <div id="product-actions" class="mt-[29px] flex justify-end">
+          @let inQuote = quote.has(p.id);
+          <button id="product-add-to-quote" type="button" [attr.aria-pressed]="inQuote" (click)="toggleQuote()"
+            class="inline-flex h-[45px] w-full items-center justify-center gap-2 border border-brand px-6 text-[15px] leading-[22px] tracking-[-0.18px] transition-colors sm:w-[264px]"
+            [class]="inQuote ? 'bg-white text-brand hover:bg-[#fbf3f8]' : 'bg-brand text-white hover:bg-[#860f5f]'">
+            @if (inQuote) {
+              <i aria-hidden="true" class="ph ph-check text-lg"></i> Added to Quote
+            } @else {
+              Add to Quote
+            }
+          </button>
+        </div>
+      </section>
+    </div>
+  } @else if (product.error()) {
+    <div id="product-error" role="alert" class="py-28 text-center">
+      <p class="text-muted">We couldn't load this product. Please try again.</p>
+      <button id="product-error-retry" type="button" class="btn btn-outline mt-6" (click)="retry()">Try again</button>
+    </div>
+  } @else {
+    <!-- Cargando -->
+    <div id="product-skeleton" role="status" aria-busy="true" aria-label="Loading product">
+      <span class="skeleton mt-6 h-4 w-56 md:mt-[74px] xl:ml-[37px]"></span>
+      <div class="mt-6 grid gap-10 md:mt-[43px] lg:grid-cols-[minmax(0,585px)_minmax(0,588px)] lg:justify-between xl:gap-x-[47px]">
+        <div>
+          <span class="skeleton mx-auto aspect-square w-full max-w-[513px] rounded-none"></span>
+          <div class="mt-[27px] flex justify-center gap-[17px]">
+            @for (i of [1, 2, 3, 4, 5]; track i) { <span class="skeleton size-[90px] rounded-none max-sm:last:hidden max-sm:[&:nth-child(4)]:hidden"></span> }
+          </div>
+        </div>
+        <div>
+          <span class="skeleton h-8 w-2/3"></span>
+          <span class="skeleton mt-4 h-6 w-full"></span>
+          @for (i of [1, 2, 3, 4]; track i) { <span class="skeleton mt-3 h-4 w-full"></span> }
+          <span class="skeleton mt-6 h-[137px] w-full"></span>
+          <span class="skeleton mt-[30px] h-[171px] w-full"></span>
+          <span class="skeleton mt-[30px] h-[171px] w-full"></span>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+}

@@ -6,6 +6,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { BestSellersSection } from '../../../domain/models/landing-content';
@@ -13,7 +14,7 @@ import { BestSellersSection } from '../../../domain/models/landing-content';
 @Component({
   selector: 'app-best-sellers',
   host: { id: 'best-sellers', class: 'block' },
-  imports: [ImgFallback, SlugPipe],
+  imports: [RouterLink, ImgFallback, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './best-sellers.html',
   styles: `

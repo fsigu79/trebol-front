@@ -5,9 +5,12 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { map } from 'rxjs';
+import { QuoteListStore } from '@modules/quote/presentation/quote-list.store';
 import { GetCatalogUseCase } from '../../../application/use-cases/get-catalog.use-case';
+import { productPath } from '../../../domain/models/product-detail';
 import {
   CATALOG_SORTS,
+  CatalogProduct,
   CatalogQuery,
   CatalogSort,
   buildCatalogPage,
@@ -33,6 +36,8 @@ export class CatalogPage {
   private readonly title = inject(Title);
 
   protected readonly sorts = CATALOG_SORTS;
+  protected readonly productPath = productPath;
+  protected readonly quote = inject(QuoteListStore);
   protected readonly skeletonCards = Array.from({ length: 8 }, (_, i) => i);
 
   protected readonly data = resource({ loader: () => this.getCatalog.execute() });
@@ -73,8 +78,11 @@ export class CatalogPage {
     return (q.category ? 1 : 0) + q.colors.length + q.lengths.length;
   });
 
-  /** Título: la categoría elegida, o "All Products". */
-  protected readonly heading = computed(() => this.page()?.categoryName ?? 'All Products');
+  /** Título: la búsqueda, la categoría elegida o "All Products". */
+  protected readonly heading = computed(() => {
+    const search = this.page()?.search;
+    return search ? `Results for “${search}”` : (this.page()?.categoryName ?? 'All Products');
+  });
 
   constructor() {
     effect(() => this.title.setTitle(`${this.heading()} | Trebol Roses`));
@@ -106,6 +114,10 @@ export class CatalogPage {
     this.update({ category: null, colors: [], lengths: [] });
   }
 
+  protected clearSearch(): void {
+    this.update({ search: '' });
+  }
+
   /** Cambia filtros u orden: vuelve a la página 1, sin crear una entrada nueva por cada clic. */
   private update(change: Partial<CatalogQuery>): void {
     void this.router.navigate([], {
@@ -125,6 +137,16 @@ export class CatalogPage {
     const n = Number.parseInt(m[1], 16);
     const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
     return 0.299 * r + 0.587 * g + 0.114 * b > 230;
+  }
+
+  protected toggleQuote(product: CatalogProduct): void {
+    this.quote.toggle({
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      imageUrl: product.imageUrl,
+      category: product.category?.name ?? null,
+    });
   }
 
   protected retry(): void {

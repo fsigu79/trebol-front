@@ -1,0 +1,97 @@
+@let f = form();
+@let p = f.prefix;
+  <!-- Trampa para bots: fuera de pantalla y fuera del orden de tabulación -->
+  <div aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden">
+    <label [for]="p + '-website'">Website</label>
+    <input [id]="p + '-website'" name="website" type="text" tabindex="-1" autocomplete="off" [value]="f.website()" (input)="set('website', $event)" />
+  </div>
+
+  <div [id]="p + '-fields'" class="grid gap-x-[26px] gap-y-6 md:grid-cols-2">
+    <!-- First name -->
+    <div [id]="p + '-first-name-field'">
+      <label [for]="p + '-first-name'" class="block text-xs font-medium leading-5 tracking-[-0.16px] text-black">First Name</label>
+      <input [id]="p + '-first-name'" name="given-name" type="text" autocomplete="given-name" placeholder="Your Name" [maxLength]="limits.name"
+        class="quote-input mt-1.5" [class.quote-input-invalid]="errors().firstName"
+        [attr.aria-invalid]="!!errors().firstName || null" [attr.aria-describedby]="errors().firstName ? p + '-first-name-error' : null"
+        [value]="f.firstName()" (input)="set('firstName', $event)" />
+      @if (errors().firstName; as e) { <p [id]="p + '-first-name-error'" class="quote-error">{{ e }}</p> }
+    </div>
+
+    <!-- Last name -->
+    <div [id]="p + '-last-name-field'">
+      <label [for]="p + '-last-name'" class="block text-xs font-medium leading-5 tracking-[-0.16px] text-black">Last name</label>
+      <input [id]="p + '-last-name'" name="family-name" type="text" autocomplete="family-name" placeholder="Your Last Name" [maxLength]="limits.name"
+        class="quote-input mt-1.5" [class.quote-input-invalid]="errors().lastName"
+        [attr.aria-invalid]="!!errors().lastName || null" [attr.aria-describedby]="errors().lastName ? p + '-last-name-error' : null"
+        [value]="f.lastName()" (input)="set('lastName', $event)" />
+      @if (errors().lastName; as e) { <p [id]="p + '-last-name-error'" class="quote-error">{{ e }}</p> }
+    </div>
+
+    <!-- Company -->
+    <div [id]="p + '-company-field'">
+      <label [for]="p + '-company'" class="block text-xs font-medium leading-5 tracking-[-0.16px] text-black">Company (optional)</label>
+      <input [id]="p + '-company'" name="organization" type="text" autocomplete="organization" placeholder="Your Company" [maxLength]="limits.company"
+        class="quote-input mt-1.5" [class.quote-input-invalid]="errors().company"
+        [attr.aria-invalid]="!!errors().company || null" [attr.aria-describedby]="errors().company ? p + '-company-error' : null"
+        [value]="f.company()" (input)="set('company', $event)" />
+      @if (errors().company; as e) { <p [id]="p + '-company-error'" class="quote-error">{{ e }}</p> }
+    </div>
+
+    <!-- Email -->
+    <div [id]="p + '-email-field'">
+      <label [for]="p + '-email'" class="block text-xs font-medium leading-5 tracking-[-0.16px] text-black">Email address</label>
+      <input [id]="p + '-email'" name="email" type="email" autocomplete="email" inputmode="email" placeholder="youremail@example.com" [maxLength]="limits.email"
+        class="quote-input mt-1.5" [class.quote-input-invalid]="errors().email"
+        [attr.aria-invalid]="!!errors().email || null" [attr.aria-describedby]="errors().email ? p + '-email-error' : null"
+        [value]="f.email()" (input)="set('email', $event)" />
+      @if (errors().email; as e) { <p [id]="p + '-email-error'" class="quote-error">{{ e }}</p> }
+    </div>
+
+    <!-- Country -->
+    <div [id]="p + '-country-field'">
+      <label [for]="p + '-country'" class="block text-xs font-medium leading-5 tracking-[-0.16px] text-black">Country</label>
+      <app-country-select class="mt-1.5" [buttonId]="p + '-country'" mode="country" [countries]="countries"
+        [value]="f.country()" (valueChange)="setCountry($event)"
+        [invalid]="!!errors().country" [describedBy]="errors().country ? p + '-country-error' : null" />
+      @if (errors().country; as e) { <p [id]="p + '-country-error'" class="quote-error">{{ e }}</p> }
+    </div>
+
+    <!-- Phone: prefijo (bandera) + número -->
+    <div [id]="p + '-phone-field'">
+      <label [for]="p + '-phone'" class="block text-xs font-medium leading-5 tracking-[-0.16px] text-black">Phone number</label>
+      <div [id]="p + '-phone-group'" class="mt-1.5 flex h-[42px] rounded border bg-white focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-brand"
+        [class.border-[#3d3d3d]]="!errors().phone" [class.border-[#c0392b]]="errors().phone">
+        <app-country-select class="quote-dial w-[71px] shrink-0 border-r border-[#3d3d3d]" [buttonId]="p + '-phone-country'" mode="dial" [countries]="countries"
+          [value]="f.phoneCountry()" (valueChange)="setPhoneCountry($event)" />
+        <span aria-hidden="true" class="flex items-center pl-[11px] text-sm leading-6 text-black">+{{ f.dialCode() }}</span>
+        <input [id]="p + '-phone'" name="tel" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="999 999999" maxlength="20"
+          class="min-w-0 flex-1 rounded-r bg-transparent px-1.5 text-sm leading-6 text-black outline-none placeholder:text-[#a1a1aa]"
+          [attr.aria-invalid]="!!errors().phone || null" [attr.aria-describedby]="errors().phone ? p + '-phone-error' : null"
+          [value]="f.phone()" (input)="set('phone', $event)" />
+      </div>
+      @if (errors().phone; as e) { <p [id]="p + '-phone-error'" class="quote-error">{{ e }}</p> }
+    </div>
+  </div>
+
+  <!-- ¿Ya importa de Ecuador? (Sí/No) -->
+  <div [id]="p + '-imports'" [class]="importsSpacing()">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2" role="radiogroup" [attr.aria-labelledby]="p + '-imports-label'"
+      [attr.aria-describedby]="errors().importsFromEcuador ? p + '-imports-error' : null">
+      <span [id]="p + '-imports-label'" class="text-xs font-medium leading-6 tracking-[-0.16px] text-black max-md:w-full md:w-[267px]">Do you already import flowers from Ecuador?</span>
+      @for (option of importOptions; track option.key) {
+        <button type="button" role="radio" [id]="p + '-imports-' + option.key" [attr.aria-checked]="f.importsFromEcuador() === option.value"
+          class="flex items-center gap-3 rounded text-sm leading-6 text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          (click)="toggleImports(option.value)">
+          {{ option.label }}
+          <span aria-hidden="true" class="flex size-[15px] items-center justify-center rounded border"
+            [class.border-[#a4a09e]]="f.importsFromEcuador() !== option.value && !errors().importsFromEcuador"
+            [class.border-[#c0392b]]="f.importsFromEcuador() !== option.value && !!errors().importsFromEcuador"
+            [class.border-brand]="f.importsFromEcuador() === option.value"
+            [class.bg-brand]="f.importsFromEcuador() === option.value">
+            @if (f.importsFromEcuador() === option.value) { <i class="ph-bold ph-check text-[10px] text-white"></i> }
+          </span>
+        </button>
+      }
+    </div>
+    @if (errors().importsFromEcuador; as e) { <p [id]="p + '-imports-error'" class="quote-error">{{ e }}</p> }
+  </div>

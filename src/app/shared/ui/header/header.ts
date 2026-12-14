@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { CATALOG_PATH, type ProductsMenuLink } from '@modules/catalog/domain/models/products-menu';
 import { SITE, SiteLink } from '@core/config/site.config';
@@ -15,7 +15,7 @@ interface NavItem extends SiteLink {
 @Component({
   selector: 'app-header',
   host: { id: 'header', class: 'sticky top-0 z-50 block', '(document:click)': 'closeOnOutsideClick($event)' },
-  imports: [RouterLink, Logo, SlugPipe],
+  imports: [RouterLink, RouterLinkActive, Logo, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.html',
 })
@@ -24,6 +24,11 @@ export class Header {
   protected readonly open = signal(false);
   /** "All Products" y las categorías activas; vacío mientras carga (Products queda como enlace simple). */
   readonly productsMenu = input<ProductsMenuLink[]>([]);
+  /** Productos en la lista de cotización (globo sobre el ícono). */
+  readonly quoteCount = input(0);
+  /** Buscador abierto (lo dibuja la app, debajo del header). */
+  readonly searchOpen = input(false);
+  readonly searchToggle = output<void>();
   protected readonly submenuOpen = signal(false);
 
   private readonly router = inject(Router);
@@ -34,9 +39,12 @@ export class Header {
     ),
     { initialValue: this.router.url },
   );
-  /** En la página "All Products" (con o sin filtros), "Products" queda resaltado. */
   protected readonly catalogPath = CATALOG_PATH;
-  protected readonly onCatalog = computed(() => this.url().split(/[?#]/)[0] === CATALOG_PATH);
+  /** En "All Products" y en el detalle de un producto (/shop-all/<slug>), "Products" queda resaltado. */
+  protected readonly onCatalog = computed(() => {
+    const path = this.url().split(/[?#]/)[0];
+    return path === CATALOG_PATH || path.startsWith(`${CATALOG_PATH}/`);
+  });
 
   protected closeSubmenu(trigger: HTMLElement): void {
     if (!this.submenuOpen()) return;

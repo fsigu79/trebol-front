@@ -1,0 +1,132 @@
+@if (content.value(); as c) {
+  <app-page-banner id="farm-banner" prefix="farm" [title]="c.banner.title" [subtitle]="c.banner.subtitle" [image]="c.banner.image" />
+
+  <div id="farm-container" class="mx-auto max-w-[1440px] px-4 md:px-12 xl:px-0">
+    <!-- Cifras -->
+    <section id="farm-stats" aria-label="At a glance" class="mt-12 md:mt-[73px]">
+      <dl class="mx-auto grid max-w-[1133px] grid-cols-2 gap-y-8 lg:flex lg:items-center lg:justify-center lg:gap-[9px] xl:translate-x-[0.5px]">
+        @for (stat of c.stats; track stat.label; let i = $index; let last = $last) {
+          <div [id]="'farm-stat-' + (stat.label | slug)" class="flex flex-col items-center gap-2.5 text-center lg:w-[274px] lg:first:w-[261px] lg:last:w-[270px]">
+            <dd class="order-1 text-[28px] font-semibold leading-6 text-black md:text-[32px]">{{ stat.value }}</dd>
+            <dt class="order-2 text-sm leading-6 text-black">{{ stat.label }}</dt>
+          </div>
+          @if (!last) { <span aria-hidden="true" class="hidden h-[85px] w-0.5 shrink-0 bg-divider lg:block"></span> }
+        }
+      </dl>
+    </section>
+
+    <!-- Historia -->
+    <section id="farm-story" aria-labelledby="farm-story-title" class="mt-14 flex flex-col gap-10 md:mt-[76px] lg:flex-row lg:gap-[45px] xl:ml-[127px]">
+      <div id="farm-story-images" class="relative mx-auto aspect-[535/618] w-full max-w-[535px] shrink-0 lg:mx-0 lg:w-[535px]">
+        <div class="absolute left-0 top-0 h-[70.9%] w-[75.7%] overflow-hidden rounded-2xl bg-[#e8e8e8]">
+          <img appImgFallback id="farm-story-image-main" [src]="c.story.images.main" alt="Our greenhouses in the Andean valley" class="size-full -scale-x-100 object-cover" />
+        </div>
+        <div class="absolute left-[51.4%] top-[48.9%] h-[51.1%] w-[48.6%] overflow-hidden rounded-2xl bg-[#dcdcdc] shadow-[0_8px_12px_6px_rgba(0,0,0,0.15),0_4px_4px_rgba(0,0,0,0.3)]">
+          <img appImgFallback id="farm-story-image-detail" [src]="c.story.images.detail" alt="Freshly cut roses" class="size-full object-cover" />
+        </div>
+      </div>
+
+      <div id="farm-story-text" class="min-w-0 lg:max-w-[606px] lg:pt-[38px]">
+        <h2 id="farm-story-title" class="font-display text-[30px] leading-9 tracking-[-0.5px] text-ink md:text-4xl">{{ c.story.title }}</h2>
+        <p id="farm-story-paragraph" class="mt-[22px] text-base leading-6 text-muted">{{ c.story.text }}</p>
+        <h3 id="farm-growing-title" class="mt-[39px] font-display text-2xl leading-9 tracking-[-0.5px] text-ink">{{ c.story.growing.title }}</h3>
+        <p id="farm-growing-intro" class="text-base leading-6 text-muted">{{ c.story.growing.intro }}</p>
+        <ul id="farm-growing-list" class="mt-6 list-disc pl-6 text-base leading-6 text-muted">
+          @for (point of c.story.growing.points; track point.label) {
+            <li [id]="'farm-growing-' + (point.label | slug)">{{ point.label }}: {{ point.text }}</li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Pilares -->
+    <section id="farm-pillars" aria-label="Practices, mission and purpose" class="mt-14 md:mt-[77px]">
+      <ul class="mx-auto grid max-w-[1170px] gap-4 md:grid-cols-3 xl:ml-[157px] xl:gap-x-[15px]">
+        @for (pillar of c.pillars; track pillar.title) {
+          @let key = 'farm-pillar-' + (pillar.title | slug);
+          <li [id]="key" class="flex flex-col gap-5 rounded border border-olive px-[26px] py-10 md:min-h-[306px] md:pl-[27px] md:pt-[50px]">
+            <h2 [id]="key + '-title'" class="font-display text-2xl leading-9 tracking-[-0.5px] text-ink">{{ pillar.title }}</h2>
+            <span aria-hidden="true" class="block h-0.5 w-[42px] bg-black"></span>
+            <p class="text-base leading-6 text-muted">
+              {{ pillar.text }}
+              @if (pillar.link; as l) {
+                {{ l.before }} <a [id]="key + '-link'" [routerLink]="l.link.path" [fragment]="l.link.fragment" class="underline hover:text-brand">{{ l.link.label }}</a>{{ l.after }}
+              }
+            </p>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <!-- Qué nos hace diferentes -->
+    <section id="farm-difference" aria-labelledby="farm-difference-title" class="mt-16 flex flex-col gap-10 md:mt-20 lg:flex-row lg:items-center lg:gap-[88px] xl:ml-[145px]">
+      <div class="min-w-0 lg:w-[557px] lg:shrink-0">
+        <h2 id="farm-difference-title" class="font-display text-2xl leading-9 tracking-[-0.5px] text-ink">{{ c.difference.title }}</h2>
+        <p id="farm-difference-intro" class="text-base leading-6 text-muted">{{ c.difference.intro }}</p>
+        <div id="farm-difference-list" class="mt-[42px] lg:w-[556px]">
+          @for (item of c.difference.items; track item.title; let i = $index) {
+            @let key = 'farm-difference-' + (item.title | slug);
+            @let open = openItem() === i;
+            <div [id]="key" class="border-b border-divider" [class.mt-6]="i > 0">
+              <h3>
+                <button [id]="key + '-button'" type="button" class="flex w-full items-center justify-between gap-4 pb-[19px] pl-0.5 text-left text-[15px] font-semibold leading-[22px] tracking-[-0.18px] text-black hover:text-brand"
+                  [attr.aria-expanded]="open" [attr.aria-controls]="key + '-panel'" (click)="toggle(i)">
+                  {{ item.title }}
+                  <i aria-hidden="true" class="ph ph-caret-down mr-[15px] text-base text-ink transition-transform" [class.rotate-180]="open"></i>
+                </button>
+              </h3>
+            </div>
+            @if (open) {
+              <p [id]="key + '-panel'" role="region" [attr.aria-labelledby]="key + '-button'" class="pl-[33px] pt-6 text-base leading-6 text-ink">{{ item.text }}</p>
+            }
+          }
+        </div>
+      </div>
+      <div class="mx-auto aspect-[525/528] w-full max-w-[525px] overflow-hidden rounded-2xl bg-[#e8e8e8] lg:mx-0 lg:w-[525px]">
+        <img appImgFallback id="farm-difference-image" [src]="c.difference.image" alt="A member of our team holding freshly cut roses" class="size-full object-cover" />
+      </div>
+    </section>
+  </div>
+
+  <hr class="mt-16 border-t border-divider md:mt-20" />
+
+  <div class="mx-auto max-w-[1440px] px-4 md:px-12 xl:px-0">
+    <!-- Videos -->
+    <section id="farm-videos" aria-labelledby="farm-videos-title" class="mt-14 flex flex-col gap-8 md:mt-20 lg:flex-row lg:gap-10 xl:ml-[136px] xl:gap-0">
+      <div class="lg:w-[385px] lg:shrink-0 lg:pt-[9px]">
+        <h2 id="farm-videos-title" class="text-2xl font-medium leading-[30px] tracking-[-0.2px] text-ink">{{ c.videos.title }}</h2>
+        <p id="farm-videos-text" class="mt-[3px] max-w-[345px] text-base leading-6 text-black">{{ c.videos.text }}</p>
+        @if (safeUrl(c.videos.channel.url); as channel) {
+          <a id="farm-videos-channel" [href]="channel" target="_blank" rel="noopener noreferrer"
+            class="btn btn-outline mt-[21px] flex h-[54px] w-full items-center justify-center sm:w-[297px]">{{ c.videos.channel.label }}</a>
+        }
+      </div>
+      <ul id="farm-videos-list" class="grid gap-4 sm:grid-cols-3 lg:gap-[22px]">
+        @for (video of c.videos.items; track video.title) {
+          @let key = 'farm-video-' + (video.title | slug);
+          <li [id]="key">
+            <a [href]="safeUrl(video.url)" target="_blank" rel="noopener noreferrer" [attr.aria-label]="video.title + ' (YouTube, opens in a new tab)'"
+              class="group relative block aspect-[246/169] overflow-hidden rounded-lg bg-[#5a5a5a] lg:w-[246px]">
+              <img appImgFallback [id]="key + '-image'" [src]="video.thumbnail" alt="" class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/25">
+                <i class="ph ph-play text-2xl text-white"></i>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <!-- Llamado final -->
+    <section id="farm-closing" aria-labelledby="farm-closing-title" class="pb-16 pt-14 md:pb-20 md:pt-20">
+      <div class="mx-auto flex max-w-[1113px] flex-col gap-8 rounded border border-line bg-[#f7f7f7] px-6 py-10 lg:h-[198px] lg:flex-row lg:items-center lg:justify-center lg:gap-[50px] lg:px-[50px] lg:py-0 xl:translate-x-[0.5px]">
+        <div class="flex flex-col gap-3.5 lg:w-[436px]">
+          <h2 id="farm-closing-title" class="font-display text-[28px] leading-9 tracking-[-0.5px] text-ink md:text-[32px]">{{ c.closing.title }}</h2>
+          <p id="farm-closing-text" class="text-base leading-6 text-muted">{{ c.closing.text }}</p>
+        </div>
+        <a id="farm-closing-primary" [routerLink]="c.closing.primary.path" class="btn btn-primary flex h-[54px] items-center justify-center lg:w-[233px]">{{ c.closing.primary.label }}</a>
+        <a id="farm-closing-secondary" [routerLink]="c.closing.secondary.path" class="btn btn-outline flex h-[54px] items-center justify-center lg:w-[233px]">{{ c.closing.secondary.label }}</a>
+      </div>
+    </section>
+  </div>
+}

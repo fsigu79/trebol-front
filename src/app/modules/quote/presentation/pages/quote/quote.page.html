@@ -1,0 +1,150 @@
+<div id="quote-container" class="mx-auto max-w-[1440px] px-4 pb-16 md:px-12 xl:px-[105px] xl:pb-16">
+  <!-- Migas: Get Your Quote > Success -->
+  <nav id="quote-breadcrumb" aria-label="Progress" class="mt-6 md:mt-[110px]">
+    <ol id="quote-breadcrumb-list" class="flex items-center text-xs font-medium leading-[22px]">
+      <li id="quote-breadcrumb-form" class="flex items-center" [class.text-black]="!success()" [class.text-[#9f9f94]]="success()"
+        [attr.aria-current]="success() ? null : 'step'">
+        Get Your Quote
+        <span aria-hidden="true" class="ml-4 mr-[5px] flex size-5 items-center justify-center" [class.text-ink]="!success()" [class.text-[#9f9f94]]="success()"><i class="ph ph-caret-right text-xs"></i></span>
+      </li>
+      <li id="quote-breadcrumb-success" [class.text-black]="success()" [class.text-[#9f9f94]]="!success()"
+        [attr.aria-current]="success() ? 'step' : null">Success</li>
+    </ol>
+  </nav>
+
+  @if (success(); as done) {
+    <!-- Confirmación -->
+    <section id="quote-success" aria-labelledby="quote-success-title"
+      class="mt-10 flex flex-col items-center gap-8 pb-8 md:mt-[95px] md:pb-0 md:flex-row md:items-start md:gap-[67px] xl:mb-[127px] xl:pl-[159px]">
+      <div class="aspect-square w-full max-w-[331px] shrink-0 overflow-hidden bg-[#f5f5f5] md:w-[331px]">
+        <img appImgFallback id="quote-success-image" src="images/quote/success.jpg" alt="" class="size-full object-cover" />
+      </div>
+      <div id="quote-success-content" class="text-center md:pt-[84px] md:text-left">
+        <h1 id="quote-success-title" class="font-display text-[28px] font-medium leading-8 text-ink md:text-[32px]">Thank you for your quote!</h1>
+        <p id="quote-success-text" class="mt-1 max-w-[567px] text-lg font-medium leading-[30px] tracking-[-0.15px] text-black md:text-xl">
+          Your quote has been received and is being processed.<br class="max-md:hidden" />
+          We will send you an email confirmation shortly.
+        </p>
+        <div id="quote-success-actions" class="mt-[31px] flex flex-col items-center gap-[22px] sm:flex-row md:items-start">
+          @if (done.reference; as reference) {
+            <p id="quote-success-reference" class="flex h-[50px] w-[238px] items-center rounded-lg bg-[#d9dca7] px-7 text-sm font-medium leading-[17px] text-black">
+              Quote Number: <span class="ml-1 select-all">{{ reference }}</span>
+            </p>
+          }
+          <a id="quote-success-continue" routerLink="/shop-all" class="btn btn-outline flex h-[50px] w-[226px] items-center justify-center">View all products</a>
+        </div>
+      </div>
+    </section>
+  } @else {
+    <header id="quote-header" class="mt-6 text-center md:mt-[27px]">
+      <h1 id="quote-title" class="text-xl font-medium leading-[30px] text-ink">Get Your Quote</h1>
+      <p id="quote-subtitle" class="mx-auto mt-0 max-w-[720px] text-sm leading-6 text-black">
+        Share your details and our sales team will get back to you. We aim to respond within one business day.
+      </p>
+    </header>
+
+    <form id="quote-form" novalidate class="mx-auto mt-10 max-w-[1026px] md:mt-[46px] xl:ml-[118px]" (submit)="$event.preventDefault(); send()">
+      <app-customer-fields [form]="customer" [errors]="errors()" (edited)="revalidate()" />
+
+      <!-- Lista de productos -->
+      <section id="quote-list" aria-labelledby="quote-list-title" class="mt-[22px] md:mx-auto md:max-w-[805px] xl:ml-[119px]">
+        <div id="quote-list-header" class="flex items-center justify-between">
+          <h2 id="quote-list-title" tabindex="-1" class="text-xs font-medium leading-6 tracking-[-0.16px] text-black outline-none">
+            Quote List
+            @if (quote.count()) { <span class="text-muted">({{ quote.count() }})</span> }
+          </h2>
+          @if (quote.count()) {
+            <button id="quote-clear" type="button" class="flex items-center gap-2 text-[13px] leading-6 text-black hover:text-brand" (click)="clearCart()">
+              <i aria-hidden="true" class="ph ph-trash text-base"></i> Clear Cart
+            </button>
+          }
+        </div>
+
+        @if (cleared(); as items) {
+          <p id="quote-cleared" role="status" class="mt-4 flex flex-wrap items-center gap-2 rounded border border-line px-4 py-3 text-sm leading-6">
+            Your quote list is empty.
+            <button id="quote-cleared-undo" type="button" class="font-semibold text-brand underline-offset-2 hover:underline" (click)="undoClear()">
+              Undo
+            </button>
+          </p>
+        }
+
+        @if (rows().length) {
+          <ul id="quote-list-items" class="mt-[33px] space-y-3.5">
+            @for (row of rows(); track row.item.productId) {
+              @let key = 'quote-item-' + (row.item.name | slug);
+              <li [id]="key" class="flex items-center gap-3 rounded border py-[11px] pl-3 pr-1 md:gap-[18px] md:pr-[13px]"
+                [class.border-line]="row.detail !== null" [class.border-[#e9b9b3]]="row.detail === null" [class.bg-[#fff8f7]]="row.detail === null">
+                <a [id]="key + '-image-link'" [routerLink]="row.detail ? productPath(row.detail) : null" tabindex="-1" aria-hidden="true"
+                  class="flex size-[86px] shrink-0 items-center justify-center overflow-hidden bg-[#f5f5f5] md:size-[113px]">
+                  <img appImgFallback [id]="key + '-image'" [src]="row.item.imageUrl" alt="" class="size-full object-cover" [class.opacity-50]="row.detail === null" />
+                </a>
+                <div class="min-w-0 flex-1">
+                  <h3 [id]="key + '-title'" class="text-base font-medium leading-6 text-black">
+                    @if (row.detail) {
+                      <a [routerLink]="productPath(row.detail)" class="hover:text-brand">{{ row.item.name }}</a>
+                    } @else {
+                      {{ row.item.name }}
+                    }
+                  </h3>
+                  @if (row.detail; as d) {
+                    <dl [id]="key + '-options'" class="mt-1 space-y-0.5 text-xs leading-[18px] text-black">
+                      <div><dt class="inline">Available Colors:</dt> <dd class="inline">{{ colorsText(d) }}</dd></div>
+                      <div><dt class="inline">Available Lengths:</dt> <dd class="inline">{{ lengthsText(d) }}</dd></div>
+                      <div><dt class="inline">Available Packing:</dt> <dd class="inline">{{ packingText(d) }}</dd></div>
+                    </dl>
+                  } @else if (row.detail === null) {
+                    <p [id]="key + '-unavailable'" class="mt-1 text-xs leading-[18px] text-[#c0392b]">
+                      This product is no longer available. Remove it to send your request.
+                    </p>
+                  } @else {
+                    <div aria-hidden="true" class="mt-2 space-y-2">
+                      <div class="h-3 w-48 animate-pulse rounded bg-[#f0f0f0]"></div>
+                      <div class="h-3 w-40 animate-pulse rounded bg-[#f0f0f0]"></div>
+                      <div class="h-3 w-44 animate-pulse rounded bg-[#f0f0f0]"></div>
+                    </div>
+                  }
+                </div>
+                <button [id]="key + '-remove'" type="button" [attr.aria-label]="'Remove ' + row.item.name + ' from quote'"
+                  class="flex size-10 md:mr-[26px] shrink-0 items-center justify-center rounded-full text-black hover:bg-[#f5f5f5] hover:text-brand"
+                  (click)="remove(row.item.productId)">
+                  <i aria-hidden="true" class="ph ph-trash text-xl"></i>
+                </button>
+              </li>
+            }
+          </ul>
+        } @else if (!cleared()) {
+          <div id="quote-list-empty" class="mt-4 rounded border border-dashed border-line px-6 py-10 text-center">
+            <p class="text-sm leading-6 text-black">Your quote list is empty.</p>
+            <a id="quote-list-empty-link" routerLink="/shop-all" class="mt-2 inline-block text-sm font-semibold text-brand hover:underline">Browse our products</a>
+          </div>
+        }
+        @if (errors().products; as e) { <p id="quote-products-error" class="quote-error">{{ e }}</p> }
+      </section>
+
+      <!-- Mensaje -->
+      <div id="quote-message-field" class="mt-6 md:mt-[31px]">
+        <label for="quote-message" class="block text-xs font-medium leading-5 tracking-[-0.16px] text-black">Message (optional)</label>
+        <textarea id="quote-message" name="message" rows="3" placeholder="Hi, I need a quote." [maxLength]="limits.message"
+          class="quote-input mt-1.5 h-[89px] resize-y py-2" [class.quote-input-invalid]="errors().message"
+          [attr.aria-invalid]="!!errors().message || null" [attr.aria-describedby]="errors().message ? 'quote-message-error' : null"
+          [value]="customer.message()" (input)="customer.message.set($any($event.target).value); revalidate()"></textarea>
+        @if (errors().message; as e) { <p id="quote-message-error" class="quote-error">{{ e }}</p> }
+      </div>
+
+      @if (serverError(); as e) {
+        <p id="quote-server-error" role="alert" class="mt-6 rounded border border-[#e9b9b3] bg-[#fff8f7] px-4 py-3 text-center text-sm leading-6 text-[#c0392b]">{{ e }}</p>
+      }
+
+      <div id="quote-actions" class="mt-8 text-center">
+        <button id="quote-submit" type="submit" class="btn btn-primary inline-flex h-[54px] w-[233px] items-center justify-center gap-2 disabled:opacity-60 xl:-translate-x-3"
+          [disabled]="sending()" [attr.aria-busy]="sending()">
+          @if (sending()) { <i aria-hidden="true" class="ph ph-circle-notch animate-spin text-lg"></i> Sending… } @else { Send Message }
+        </button>
+        <p id="quote-disclaimer" class="mx-auto mt-[17px] max-w-[760px] text-sm leading-6 text-[#425355]">
+          By submitting this form, you acknowledge that Trébol Roses will use your information to respond to your request, as described in our <a id="quote-privacy-link" routerLink="/privacy-policy" target="_blank" rel="noopener" class="underline hover:text-brand">Privacy Policy</a>.
+        </p>
+      </div>
+    </form>
+  }
+</div>

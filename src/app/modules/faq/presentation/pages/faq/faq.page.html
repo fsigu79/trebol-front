@@ -1,0 +1,31 @@
+@if (content.value(); as c) {
+  <app-page-banner id="faq-banner" prefix="faq-banner" [title]="c.banner.title" [subtitle]="c.banner.subtitle" [image]="c.banner.image" />
+
+  <div id="faq-container" class="mx-auto max-w-[1058px] px-4 pt-12 md:pt-[104px]">
+    @for (section of c.sections; track section.title; let first = $first) {
+      @let key = 'faq-' + (section.title | slug);
+      <section [id]="key" [attr.aria-labelledby]="key + '-title'" [class]="first ? '' : 'mt-10 md:mt-6'">
+        <h2 [id]="key + '-title'" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ section.title }}</h2>
+        <div class="mt-4 flex flex-col gap-5 md:mt-[21px]">
+          @for (item of section.items; track item.question) {
+            @let itemKey = 'faq-' + (item.question | slug);
+            <div [id]="itemKey">
+              <h3 [id]="itemKey + '-question'" class="text-base font-semibold leading-5 text-black">{{ item.question }}</h3>
+              <p [id]="itemKey + '-answer'" class="mt-1 text-sm leading-5 text-black md:mt-0">{{ item.answer }}</p>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+
+  <section id="faq-closing" aria-labelledby="faq-closing-title" class="px-4 pb-16 pt-14 md:pb-[79px] md:pt-[79px]">
+    <div class="mx-auto flex max-w-[869px] flex-col gap-8 rounded border border-line bg-[#f7f7f7] px-6 py-10 md:h-[167px] md:flex-row md:items-center md:justify-between md:py-0 md:pl-[96px] md:pr-[100px] md:translate-x-[0.5px]">
+      <div class="flex flex-col gap-3.5">
+        <h2 id="faq-closing-title" class="font-display text-[28px] leading-9 tracking-[-0.5px] text-ink md:text-[32px]">{{ c.closing.title }}</h2>
+        <p id="faq-closing-text" class="text-base leading-6 text-muted">{{ c.closing.text }}</p>
+      </div>
+      <a id="faq-closing-cta" [routerLink]="c.closing.cta.path" class="btn btn-outline flex h-[54px] items-center justify-center md:w-[233px] md:shrink-0">{{ c.closing.cta.label }}</a>
+    </div>
+  </section>
+}

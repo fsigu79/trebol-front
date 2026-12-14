@@ -19,6 +19,7 @@ import {
   ManagedProductLinesSection,
   ProductLinesContentRepository,
 } from '../../domain/ports/product-lines-content.repository';
+import { productPath } from '@modules/catalog/domain/models/product-detail';
 import { ManagedProduct, ProductsContentRepository } from '../../domain/ports/products-content.repository';
 
 /**
@@ -91,11 +92,14 @@ function mergeProductLines(defaults: ProductLinesSection, managed: ManagedProduc
 
 /** Los productos activos del admin, en su orden; título y "View all" se mantienen. */
 function withProducts(defaults: BestSellersSection, products: ManagedProduct[]): BestSellersSection {
-  // Aún no hay página de detalle: cada tarjeta lleva al mismo destino que las de ejemplo.
-  const href = defaults.products[0]?.href ?? defaults.viewAll.href;
   return {
     ...defaults,
-    products: products.map((product) => ({ name: product.name, image: product.imageUrl, href })),
+    // Cada tarjeta lleva al detalle del producto: /<categoría>/<slug>.
+    products: products.map((product) => ({
+      name: product.name,
+      image: product.imageUrl,
+      href: productPath({ slug: product.slug, category: product.category ? { name: product.category } : null }),
+    })),
   };
 }
 

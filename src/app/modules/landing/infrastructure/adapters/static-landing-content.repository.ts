@@ -59,12 +59,12 @@ export class StaticLandingContentRepository extends LandingContentRepository {
 
       bestSellers: {
         title: 'Best Sellers',
-        viewAll: { label: 'View all', href: '#product-lines' },
+        viewAll: { label: 'View all', href: '/shop-all' },
         products: [
-          { name: 'Freedom Rose', image: `${IMG}/products/freedom.png`, href: '#product-lines' },
-          { name: 'Brighton Rose', image: `${IMG}/products/brighton.png`, href: '#product-lines' },
-          { name: 'Country Blues', image: `${IMG}/products/country-blues.png`, href: '#product-lines' },
-          { name: 'High & Magic Rose', image: `${IMG}/products/high-magic.png`, href: '#product-lines' },
+          { name: 'Freedom Rose', image: `${IMG}/products/freedom.png`, href: '/shop-all' },
+          { name: 'Brighton Rose', image: `${IMG}/products/brighton.png`, href: '/shop-all' },
+          { name: 'Country Blues', image: `${IMG}/products/country-blues.png`, href: '/shop-all' },
+          { name: 'High & Magic Rose', image: `${IMG}/products/high-magic.png`, href: '/shop-all' },
         ],
       },
 
@@ -81,7 +81,7 @@ export class StaticLandingContentRepository extends LandingContentRepository {
         intro:
           "Independent audits verify how we grow, how we care for our team and how we prepare every export. We are also members of Expoflores, Ecuador's association of flower growers and exporters.",
         image: `${IMG}/certifications.jpg`,
-        cta: { label: 'Our Quality Standards', href: '#certifications' },
+        cta: { label: 'Our Quality Standards', href: '/quality' },
         certifications: [
           {
             name: 'Flor Ecuador',
@@ -108,13 +108,13 @@ export class StaticLandingContentRepository extends LandingContentRepository {
             text: "Register as an importer in your country. We'll connect you with freight forwarders who can guide you on documents and transport.",
           },
         ],
-        cta: { label: 'See How It Works', href: '#how-to-buy' },
+        cta: { label: 'See How It Works', href: '/how-to-buy' },
       },
 
       closing: {
         title: 'Ready to Work With Our Farm?',
         text: 'Tell us what you need and our sales team will prepare a quote for your business.',
-        faq: { label: 'FAQ', href: '#faq' },
+        faq: { label: 'FAQ', href: '/faq' },
         primaryCta: { label: 'Request a Quote', href: 'mailto:ventas@trebolroses.com?subject=Quote%20request' },
         secondaryCta: { label: 'Contact Sales', href: 'mailto:ventas@trebolroses.com' },
       },

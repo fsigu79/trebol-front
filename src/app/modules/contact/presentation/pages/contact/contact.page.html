@@ -1,0 +1,131 @@
+@if (content.value(); as c) {
+  <app-page-banner id="contact-banner" prefix="contact" [title]="c.banner.title" [subtitle]="c.banner.subtitle" [image]="c.banner.image" />
+
+  <div id="contact-container" class="mx-auto max-w-[1440px] px-4 md:px-12 xl:px-0">
+    @if (sent()) {
+      <!-- Confirmación -->
+      <section id="contact-success" role="status" class="flex items-center justify-center gap-4 pb-16 pt-14 md:pb-[97px] md:pt-[99px]">
+        <div class="text-center">
+          <h2 id="contact-success-title" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ c.success.title }}</h2>
+          <p id="contact-success-text" class="mt-1.5 text-sm leading-6 text-black">{{ c.success.text }}</p>
+        </div>
+        <i aria-hidden="true" class="ph ph-check-circle text-[40px] text-brand"></i>
+      </section>
+    } @else {
+      <!-- Formulario -->
+      <section id="contact-form-section" aria-labelledby="contact-form-title" class="pb-14 pt-12 md:pb-[62px] md:pt-[77px]">
+        <header class="text-center">
+          <h2 id="contact-form-title" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ c.form.title }}</h2>
+          <p id="contact-form-subtitle" class="mx-auto max-w-[689px] text-sm leading-6 text-black">{{ c.form.subtitle }}</p>
+        </header>
+
+        <form id="contact-form" novalidate class="mx-auto mt-10 max-w-[1026px] md:mt-[46px]" (submit)="$event.preventDefault(); send()">
+          <app-customer-fields [form]="customer" [errors]="errors()" importsSpacing="mt-6" (edited)="revalidate()" />
+
+          <div id="contact-message-field" class="mt-6">
+            <label for="contact-message" class="block text-xs font-medium leading-5 tracking-[-0.16px] text-black">Message (optional)</label>
+            <textarea id="contact-message" name="message" rows="3" placeholder="Hi, I need a quote." [maxLength]="limits.message"
+              class="quote-input mt-1.5 h-[89px] resize-y py-2" [class.quote-input-invalid]="errors().message"
+              [attr.aria-invalid]="!!errors().message || null" [attr.aria-describedby]="errors().message ? 'contact-message-error' : null"
+              [value]="customer.message()" (input)="customer.message.set($any($event.target).value); revalidate()"></textarea>
+            @if (errors().message; as e) { <p id="contact-message-error" class="quote-error">{{ e }}</p> }
+          </div>
+
+          @if (serverError(); as e) {
+            <p id="contact-server-error" role="alert" class="mt-6 rounded border border-[#e9b9b3] bg-[#fff8f7] px-4 py-3 text-center text-sm leading-6 text-[#c0392b]">{{ e }}</p>
+          }
+
+          <div class="mt-6 text-center">
+            <button id="contact-submit" type="submit" class="btn btn-primary inline-flex h-[54px] w-[233px] items-center justify-center gap-2 disabled:opacity-60 xl:-translate-x-3"
+              [disabled]="sending()" [attr.aria-busy]="sending()">
+              @if (sending()) { <i aria-hidden="true" class="ph ph-circle-notch animate-spin text-lg"></i> Sending… } @else { Send Message }
+            </button>
+            <p id="contact-disclaimer" class="mt-[17px] text-sm leading-6 text-[#425355]">
+              By submitting this form, you acknowledge that Trébol Roses will use your information to respond to your request, as described in our <a id="contact-privacy-link" routerLink="/privacy-policy" target="_blank" rel="noopener" class="underline hover:text-brand">Privacy Policy</a>.
+            </p>
+          </div>
+        </form>
+      </section>
+    }
+
+    <hr class="mx-auto max-w-[1053px] border-t border-[#d1d5db]" />
+
+    <!-- Equipo de ventas -->
+    <section id="contact-team" aria-labelledby="contact-team-title" class="py-14 md:pb-8 md:pt-[90px]">
+      <header class="text-center">
+        <h2 id="contact-team-title" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ c.team.title }}</h2>
+        <p id="contact-team-subtitle" class="text-sm leading-6 text-black">{{ c.team.subtitle }}</p>
+      </header>
+      <ul id="contact-team-list" class="mx-auto mt-10 grid max-w-[1055px] gap-10 md:mt-[36px] lg:grid-cols-2 lg:gap-x-[101px] xl:-translate-x-[1px]">
+        @for (person of c.team.people; track person.name) {
+          @let key = 'contact-team-' + (person.name | slug);
+          <li [id]="key" class="flex flex-col items-center gap-4 sm:flex-row sm:gap-0">
+            <div class="h-[255px] w-[231px] shrink-0 overflow-hidden bg-[#f5f5f5]">
+              <img appImgFallback [id]="key + '-photo'" [src]="person.photo" [alt]="person.name" class="size-full object-cover" />
+            </div>
+            <div class="w-[246px] text-center sm:self-start sm:pt-[70px]">
+              <h3 [id]="key + '-name'" class="font-display text-2xl leading-[37px] tracking-[-0.5px] text-ink">{{ person.name }}</h3>
+              <p [id]="key + '-role'" class="text-base leading-6 text-muted">{{ person.role }}</p>
+              <p class="text-base leading-6 text-muted">
+                WhatsApp:
+                @if (whatsappUrl(person.whatsapp); as wa) {
+                  <a [id]="key + '-whatsapp'" [href]="wa" target="_blank" rel="noopener" class="hover:text-brand hover:underline">{{ person.whatsapp }}</a>
+                } @else { {{ person.whatsapp }} }
+              </p>
+              <p class="text-base leading-6 text-muted">
+                Email: <a [id]="key + '-email'" [href]="'mailto:' + person.email" class="hover:text-brand hover:underline">{{ person.email }}</a>
+              </p>
+            </div>
+          </li>
+        }
+      </ul>
+      <p id="contact-hours" class="mt-8 text-center text-base leading-6 text-black md:mt-[30px]">
+        {{ c.hours.label }} <span class="text-muted">{{ c.hours.text }}</span>
+      </p>
+    </section>
+
+    <hr class="mx-auto max-w-[1053px] border-t border-[#d1d5db]" />
+
+    <!-- Ubicación -->
+    <section id="contact-location" aria-labelledby="contact-location-title" class="mx-auto mt-14 grid max-w-[1065px] md:mt-[61px] lg:grid-cols-[434px_minmax(0,1fr)]">
+      <div class="bg-blush px-6 py-10 lg:h-[416px] lg:pl-[57px] lg:pr-[59px] lg:pt-[77px]">
+        <h2 id="contact-location-title" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ c.location.title }}</h2>
+        <div class="mt-[23px] space-y-[18px]">
+          <div id="contact-location-farm" class="space-y-2.5">
+            <h3 class="text-base font-semibold leading-6 text-black">{{ c.location.farm.title }}</h3>
+            <p class="text-sm leading-6 text-black">{{ c.location.farm.text }}</p>
+          </div>
+          <div id="contact-location-office" class="space-y-2.5">
+            <h3 class="text-base font-semibold leading-6 text-black">{{ c.location.office.title }}</h3>
+            <p class="text-sm leading-6 text-black">{{ c.location.office.text }}</p>
+          </div>
+          @if (mapLink(); as link) {
+            <a id="contact-location-map-link" [href]="link" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-1.5 text-sm font-medium leading-6 text-brand hover:underline lg:hidden">
+              <i aria-hidden="true" class="ph ph-map-pin text-base"></i> Open in Google Maps
+            </a>
+          }
+        </div>
+      </div>
+      <div class="h-[320px] bg-[#e8efe9] lg:h-[416px]">
+        @if (mapSrc(); as src) {
+          <iframe id="contact-location-map" [src]="src" title="Trebol Roses on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            class="size-full border-0"></iframe>
+        }
+      </div>
+    </section>
+
+    <!-- New to importing? -->
+    <section id="contact-closing" aria-labelledby="contact-closing-title" class="pb-16 pt-14 md:pb-[62px] md:pt-[62px]">
+      <div class="mx-auto flex max-w-[869px] flex-col gap-8 rounded border border-line bg-[#f7f7f7] px-6 py-10 sm:flex-row sm:items-center sm:justify-between md:h-[167px] md:py-0 md:pl-[96px] md:pr-[100px]">
+        <div class="flex flex-col gap-3.5">
+          <h2 id="contact-closing-title" class="font-display text-[32px] leading-9 tracking-[-0.5px] text-ink">{{ c.closing.title }}</h2>
+          <p id="contact-closing-faq" class="text-base leading-6 text-muted">
+            {{ c.closing.faqText }} <a id="contact-closing-faq-link" routerLink="/faq" class="underline hover:text-brand">{{ c.closing.faqLabel }}</a>
+          </p>
+        </div>
+        <a id="contact-closing-cta" routerLink="/how-to-buy" class="btn btn-outline flex h-[54px] w-full items-center justify-center sm:w-[233px]">{{ c.closing.ctaLabel }}</a>
+      </div>
+    </section>
+  </div>
+}

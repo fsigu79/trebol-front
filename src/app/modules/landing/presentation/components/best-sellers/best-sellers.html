@@ -4,7 +4,7 @@
       {{ data().title }}
     </h2>
     <div id="best-sellers-controls" class="flex items-center gap-[18px]">
-      <a id="best-sellers-view-all" [href]="data().viewAll.href" class="text-base leading-6 text-ink hover:text-brand">
+      <a id="best-sellers-view-all" [routerLink]="data().viewAll.href" class="text-base leading-6 text-ink hover:text-brand">
         {{ data().viewAll.label }}
       </a>
       <div id="best-sellers-arrows" class="flex items-center gap-[13px]">
@@ -29,7 +29,7 @@
     @for (product of data().products; track $index) {
       @let key = 'best-sellers-card-' + (product.name | slug);
       <li [id]="key" class="snap-start">
-        <a [id]="key + '-link'" [href]="product.href" class="group block overflow-hidden rounded border border-line bg-white">
+        <a [id]="key + '-link'" [routerLink]="product.href" class="group block overflow-hidden rounded border border-line bg-white">
           <div [id]="key + '-media'" class="flex h-[302px] items-center justify-center border-b border-line bg-[#f5f5f5] p-4">
             <img
               appImgFallback

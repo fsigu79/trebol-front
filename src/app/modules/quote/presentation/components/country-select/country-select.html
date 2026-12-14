@@ -1,0 +1,68 @@
+<button
+  #button
+  type="button"
+  [id]="buttonId()"
+  class="flex h-[42px] w-full items-center gap-2.5 rounded border bg-white pl-[11px] pr-3 text-left text-sm leading-6 text-black focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+  [class.border-[#3d3d3d]]="!invalid()"
+  [class.border-[#c0392b]]="invalid()"
+  aria-haspopup="listbox"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="listId()"
+  [attr.aria-invalid]="invalid() || null"
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-label]="mode() === 'dial' ? 'Phone country code: ' + (selected()?.name ?? '') + ' +' + (selected()?.dialCode ?? '') : null"
+  (click)="toggle()"
+>
+  @if (selected(); as c) {
+    <span aria-hidden="true" class="flex h-5 w-[30px] shrink-0 items-center justify-center rounded-[3px] bg-[#eef0f2] text-[10px] font-semibold tracking-wide text-[#3d3d3d]">{{ c.code }}</span>
+    @if (mode() === 'country') {
+      <span class="min-w-0 flex-1 truncate">{{ c.name }}</span>
+    }
+  } @else {
+    <span class="min-w-0 flex-1 truncate text-[#a1a1aa]">Select…</span>
+  }
+  <i aria-hidden="true" class="ph ph-caret-down ml-auto shrink-0 text-sm transition-transform" [class.rotate-180]="open()"></i>
+</button>
+
+@if (open()) {
+  <div class="absolute left-0 top-full z-30 mt-1 w-full min-w-[260px] rounded border border-line bg-white shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+    <div class="border-b border-line p-2">
+      <input
+        #search
+        type="text"
+        class="h-9 w-full rounded border border-line px-2.5 text-sm outline-none focus:border-brand"
+        placeholder="Search country"
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        [attr.aria-controls]="listId()"
+        aria-expanded="true"
+        [attr.aria-activedescendant]="filtered()[active()] ? optionId(filtered()[active()].code) : null"
+        aria-label="Search country"
+        [value]="query()"
+        (input)="onSearch($any($event.target).value)"
+        (keydown)="onKeydown($event)"
+      />
+    </div>
+    <ul #list [id]="listId()" role="listbox" [attr.aria-label]="mode() === 'dial' ? 'Phone country codes' : 'Countries'" class="max-h-64 overflow-y-auto py-1">
+      @for (c of filtered(); track c.code; let i = $index) {
+        <li
+          [id]="optionId(c.code)"
+          role="option"
+          [attr.aria-selected]="c.code === value()"
+          class="flex cursor-pointer items-center gap-2.5 px-3 py-1.5 text-sm"
+          [class.bg-[#f5f5f5]]="i === active()"
+          [class.font-semibold]="c.code === value()"
+          (mousemove)="active.set(i)"
+          (click)="choose(c)"
+        >
+          <span aria-hidden="true" class="flex h-5 w-[30px] shrink-0 items-center justify-center rounded-[3px] bg-[#eef0f2] text-[10px] font-semibold tracking-wide text-[#3d3d3d]">{{ c.code }}</span>
+          <span class="min-w-0 flex-1 truncate">{{ c.name }}</span>
+          <span class="text-muted">+{{ c.dialCode }}</span>
+        </li>
+      } @empty {
+        <li class="px-3 py-2 text-sm text-muted">No matches</li>
+      }
+    </ul>
+  </div>
+}

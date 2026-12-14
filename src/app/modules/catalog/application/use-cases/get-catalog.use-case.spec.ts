@@ -7,6 +7,7 @@ import { GetCatalogUseCase } from './get-catalog.use-case';
 
 const rose: CatalogProduct = {
   id: '1',
+  slug: 'cupid-love',
   name: 'Cupid Love',
   imageUrl: 'cupid.png',
   isBestSeller: true,
@@ -20,6 +21,9 @@ const products = (result: CatalogProduct[] | Error) =>
     override async getAll() {
       if (result instanceof Error) throw result;
       return result;
+    }
+    override async getBySlug() {
+      return null;
     }
   })();
 

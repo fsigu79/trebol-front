@@ -1,0 +1,47 @@
+@if (content.value(); as c) {
+  <app-page-banner id="how-to-buy-banner" prefix="how-to-buy-banner" [title]="c.banner.title" [subtitle]="c.banner.subtitle" [image]="c.banner.image" />
+
+  <div class="px-4 pt-12 md:pt-[91px]">
+    @for (path of c.paths; track path.key; let first = $first) {
+      @let key = 'how-to-buy-' + path.key;
+      @if (!first) { <hr class="mx-auto my-12 max-w-[1053px] border-t border-[#d1d5db] md:mb-[50px] md:mt-[57px] xl:-translate-x-[0.5px]" /> }
+      <section [id]="key" [attr.aria-labelledby]="key + '-title'" class="mx-auto max-w-[1004px]">
+        <h2 [id]="key + '-title'" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ path.title }}</h2>
+        <ol class="mt-8 flex flex-col items-center gap-10 md:mt-[37px] lg:flex-row lg:items-start lg:justify-center"
+          [class]="path.steps.length > 3 ? 'lg:gap-[46px]' : 'lg:gap-[102px]'">
+          @for (step of path.steps; track step.title; let i = $index) {
+            @let stepKey = key + '-' + (step.title | slug);
+            <li [id]="stepKey" class="flex w-full max-w-[280px] flex-col items-center text-center lg:w-fit lg:min-w-[176px] lg:max-w-[227px]">
+              <span aria-hidden="true" class="flex size-[79px] items-center justify-center rounded-full bg-[#f5f1ed]">
+                <i class="ph text-2xl text-brand" [class]="'ph-' + step.icon"></i>
+              </span>
+              <h3 [id]="stepKey + '-title'" class="mt-[25px] text-[15px] font-semibold leading-[18px] text-black">{{ i + 1 }}. {{ step.title }}</h3>
+              <p [id]="stepKey + '-text'" class="mt-[7px] max-w-[176px] text-xs leading-[15px] text-black">{{ step.text }}</p>
+            </li>
+          }
+        </ol>
+      </section>
+    }
+
+    <hr class="mx-auto mb-12 mt-12 max-w-[1053px] border-t border-[#d1d5db] md:mb-16 md:mt-[72px] xl:-translate-x-[0.5px]" />
+
+    <section id="how-to-buy-freight" aria-labelledby="how-to-buy-freight-title" class="mx-auto max-w-[1026px]">
+      <h2 id="how-to-buy-freight-title" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ c.freight.title }}</h2>
+      <p id="how-to-buy-freight-text" class="mt-4 text-sm leading-5 text-black md:mt-[21px]">{{ c.freight.text }}</p>
+      <p id="how-to-buy-freight-faq" class="mt-8 text-base font-semibold leading-5 text-black md:mt-10">
+        {{ c.freight.faq.before }} <a id="how-to-buy-freight-faq-link" [routerLink]="c.freight.faq.link.path" class="hover:text-brand hover:underline">{{ c.freight.faq.link.label }}</a>
+      </p>
+    </section>
+  </div>
+
+  <section id="how-to-buy-closing" aria-labelledby="how-to-buy-closing-title" class="px-4 pb-16 pt-14 md:pb-[67px] md:pt-[65px]">
+    <div class="mx-auto flex max-w-[1113px] flex-col gap-8 rounded border border-line bg-[#f7f7f7] px-6 py-10 lg:h-[167px] lg:flex-row lg:items-center lg:justify-between lg:py-0 lg:pl-[96px] lg:pr-[75px] xl:-translate-x-[0.5px]">
+      <div class="flex flex-col gap-3.5 lg:w-[319px]">
+        <h2 id="how-to-buy-closing-title" class="font-display text-[28px] leading-9 tracking-[-0.5px] text-ink md:text-[32px]">{{ c.closing.title }}</h2>
+        <p id="how-to-buy-closing-text" class="text-base leading-6 text-muted">{{ c.closing.text }}</p>
+      </div>
+      <a id="how-to-buy-closing-primary" [routerLink]="c.closing.primary.path" class="btn btn-primary flex h-[54px] items-center justify-center lg:w-[233px]">{{ c.closing.primary.label }}</a>
+      <a id="how-to-buy-closing-secondary" [routerLink]="c.closing.secondary.path" class="btn btn-outline flex h-[54px] items-center justify-center lg:w-[233px]">{{ c.closing.secondary.label }}</a>
+    </div>
+  </section>
+}

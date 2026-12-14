@@ -22,3 +22,34 @@ Exporta los assets del Figma con estos nombres. Mientras falte un archivo, la p�
 | `badges/expoflores.png` | image 57 | Barra inferior del footer |
 
 Recomendado: fotos en JPG/WebP de máx. ~2400px de ancho; productos en PNG con fondo transparente.
+
+## Contact Us (`/contact`)
+
+| Archivo | Asset en Figma | Sección |
+|---|---|---|
+| `contact/juana-cabrera.jpg` | image 64 (foto de Juana Cabrera) | Our Sales Team (231×255) |
+| `contact/thais-espinosa.jpg` | image 65 (foto de Thais Espinosa) | Our Sales Team (231×255) |
+
+## Get Your Quote — confirmación
+
+| Archivo | Asset en Figma | Sección |
+|---|---|---|
+| `quote/success.jpg` | Bouquet de flores, que se vea real, profesional, con fondo blanco.jpg | "Thank you for your quote!" (331×331) |
+
+## Banner de páginas internas (Contact Us, Our Farm)
+
+| Archivo | Asset en Figma | Sección |
+|---|---|---|
+| `page-banner.jpg` | DSC_0160 2.jpg | Banner de 289 px de alto (lleva encima una capa oscura) |
+| `not-found.jpg` | IMG_2857.jpg | Foto de la página 404 (707 × 472, esquinas redondeadas) |
+| `quality/inspection.jpg` | Persona evaluando la calidad de una flor | Quality, "Checked Every Day" (410 × 300) |
+| `quality/traceability.jpg` | Postcosecha, personas empacando flores | Quality, "Every Bunch Is Traceable" (410 × 300) |
+
+## Our Farm (`/our-farm`)
+
+| Archivo | Asset en Figma | Sección |
+|---|---|---|
+| `farm/fields.jpg` | DJI_0012.jpg | A Family Farm in the Andes (foto grande, se muestra espejada) |
+| `farm/harvest.jpg` | IMG_7932.jpg | A Family Farm in the Andes (foto pequeña con sombra) |
+| `farm/worker.jpg` | image 41 | What makes us different |
+| `farm/video-1.jpg`, `video-2.jpg`, `video-3.jpg` | Rectangle 1535-1537 | See Our Farm (miniaturas de los videos) |

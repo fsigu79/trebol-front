@@ -58,6 +58,7 @@
                 [id]="'header-nav-link-' + (item.label | slug)"
                 [routerLink]="item.path"
                 [fragment]="item.fragment"
+                [routerLinkActive]="item.fragment ? [] : ['!text-brand']"
                 class="block px-6 py-4 text-base font-medium leading-6 text-black hover:text-brand"
               >{{ item.label }}</a>
             </li>
@@ -67,11 +68,18 @@
     </nav>
 
     <div id="header-actions" class="flex items-center gap-[19px] text-brand">
-      <button id="header-search-button" type="button" aria-label="Search" class="-m-2 p-2 hover:opacity-70">
-        <i id="header-search-icon" class="ph ph-magnifying-glass text-[22px]"></i>
+      <button id="header-search-button" type="button" class="-m-2 p-2 hover:opacity-70"
+        [attr.aria-label]="searchOpen() ? 'Close search' : 'Search'" [attr.aria-expanded]="searchOpen()" aria-controls="search-panel-dropdown"
+        (click)="searchToggle.emit()">
+        <i id="header-search-icon" class="ph text-[22px]" [class.ph-magnifying-glass]="!searchOpen()" [class.ph-x]="searchOpen()"></i>
       </button>
-      <a id="header-quote-link" routerLink="/" fragment="closing" aria-label="Quote list" class="hover:opacity-70">
+      <a id="header-quote-link" routerLink="/quote" routerLinkActive="text-brand" class="relative hover:opacity-70"
+        [attr.aria-label]="quoteCount() ? 'Quote list, ' + quoteCount() + (quoteCount() === 1 ? ' product' : ' products') : 'Quote list'">
         <i id="header-quote-icon" class="ph ph-clipboard-text text-2xl"></i>
+        @if (quoteCount()) {
+          <span id="header-quote-count" aria-hidden="true"
+            class="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold leading-none text-white">{{ quoteCount() }}</span>
+        }
       </a>
       <button
         id="header-menu-toggle"

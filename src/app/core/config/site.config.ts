@@ -9,6 +9,7 @@ export interface SiteLink {
   query?: Record<string, string>;
 }
 
+const page = (label: string, path: string): SiteLink => ({ label, path });
 const home = (label: string, fragment: string): SiteLink => ({ label, path: '/', fragment });
 const catalog = (label: string, category?: string): SiteLink =>
   category ? { label, path: '/shop-all', query: { category } } : { label, path: '/shop-all' };
@@ -19,10 +20,10 @@ export const SITE = {
   logo: 'images/logo-trebol-roses.png',
   nav: [
     { ...catalog('Products'), submenu: 'products' as const },
-    home('Our Farm', 'origin'),
-    home('Quality', 'certifications'),
-    home('How to buy', 'how-to-buy'),
-    home('Contact Us', 'closing'),
+    page('Our Farm', '/our-farm'),
+    page('Quality', '/quality'),
+    page('How to buy', '/how-to-buy'),
+    page('Contact Us', '/contact'),
   ],
   contact: {
     phone: '+593 99 869 8662',
@@ -50,11 +51,11 @@ export const SITE = {
     {
       title: 'Company',
       links: [
-        home('Our Farm', 'origin'),
-        home('Quality', 'certifications'),
-        home('How to Buy', 'how-to-buy'),
-        home('FAQ', 'faq'),
-        home('Contact', 'closing'),
+        page('Our Farm', '/our-farm'),
+        page('Quality', '/quality'),
+        page('How to Buy', '/how-to-buy'),
+        page('FAQ', '/faq'),
+        page('Contact', '/contact'),
       ],
     },
   ],

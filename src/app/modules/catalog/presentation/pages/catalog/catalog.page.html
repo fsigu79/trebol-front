@@ -180,6 +180,14 @@
               } @else {
                 No results
               }
+              @if (p.search) {
+                <span id="catalog-search-chip" class="ml-2 inline-flex items-center gap-1 rounded-full bg-[#f5f5f5] py-0.5 pl-3 pr-1 align-middle leading-6">
+                  for “{{ p.search }}”
+                  <button id="catalog-search-clear" type="button" aria-label="Clear search" class="flex size-5 items-center justify-center rounded-full hover:bg-white hover:text-brand" (click)="clearSearch()">
+                    <i aria-hidden="true" class="ph ph-x text-xs"></i>
+                  </button>
+                </span>
+              }
             } @else {
               <span class="skeleton my-2.5 h-4 w-40"></span>
             }
@@ -207,8 +215,9 @@
             <ul id="catalog-grid" class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:mt-[35px] lg:gap-x-8 xl:grid-cols-4 xl:gap-x-[53px] xl:gap-y-12">
               @for (product of p.products; track product.id) {
                 @let key = 'catalog-product-' + (product.name | slug);
-                <li [id]="key">
-                  <article [id]="key + '-card'" class="group h-full overflow-hidden rounded border border-line bg-white">
+                @let inQuote = quote.has(product.id);
+                <li [id]="key" class="group relative">
+                  <a [id]="key + '-card'" [routerLink]="productPath(product)" class="block h-full overflow-hidden rounded border border-line bg-white transition-shadow hover:shadow-[0_6px_20px_rgba(0,0,0,0.06)]">
                     <div [id]="key + '-media'" class="relative flex aspect-[217/249] items-center justify-center overflow-hidden bg-[#f5f5f5] p-3">
                       <img
                         appImgFallback
@@ -219,10 +228,28 @@
                         class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <h3 [id]="key + '-title'" class="flex min-h-[50px] items-center justify-center px-2 py-2 text-center text-sm font-medium leading-[19px] text-black md:text-base">
+                    <h3 [id]="key + '-title'" class="flex min-h-[50px] items-center justify-center px-2 py-2 text-center text-sm font-medium leading-[19px] text-black group-hover:text-brand md:text-base">
                       {{ product.name }}
                     </h3>
-                  </article>
+                  </a>
+                  <!-- Add to Quote: sobre la foto; aparece al pasar el mouse (siempre en pantallas táctiles o si ya está en la lista) -->
+                  <div class="pointer-events-none absolute inset-x-px top-px flex aspect-[217/249] items-end justify-center pb-3">
+                    <button
+                      [id]="key + '-quote'"
+                      type="button"
+                      class="group/quote pointer-events-auto relative flex size-11 items-center justify-center rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition-[opacity,background-color,color] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [@media(hover:none)]:opacity-100"
+                      [class]="inQuote ? 'bg-brand text-white opacity-100' : 'bg-white text-brand opacity-0 group-hover:opacity-100 hover:bg-brand hover:text-white'"
+                      [attr.aria-pressed]="inQuote"
+                      [attr.aria-label]="(inQuote ? 'Remove from Quote: ' : 'Add to Quote: ') + product.name"
+                      (click)="toggleQuote(product)"
+                    >
+                      <i aria-hidden="true" class="ph text-[22px]" [class.ph-clipboard-text]="!inQuote" [class.ph-check]="inQuote"></i>
+                      <span aria-hidden="true"
+                        class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-[2px] bg-[#1e1e1e] px-1.5 py-1 text-[11px] leading-none text-white opacity-0 transition-opacity group-hover/quote:opacity-100 group-focus-visible/quote:opacity-100">
+                        {{ inQuote ? 'Remove from Quote' : 'Add to Quote' }}
+                      </span>
+                    </button>
+                  </div>
                 </li>
               }
             </ul>
@@ -254,10 +281,17 @@
           } @else {
             <div id="catalog-empty" class="flex flex-col items-center py-20 text-center">
               <i aria-hidden="true" class="ph ph-flower-lotus text-5xl text-divider"></i>
-              <p id="catalog-empty-text" class="mt-4 text-muted">No products match these filters.</p>
-              @if (p.hasFilters) {
-                <button id="catalog-empty-clear" type="button" class="btn btn-outline mt-6" (click)="clearFilters()">Clear all filters</button>
-              }
+              <p id="catalog-empty-text" class="mt-4 text-muted">
+                @if (p.search) { No products match “{{ p.search }}”{{ p.hasFilters ? ' with these filters' : '' }}. } @else { No products match these filters. }
+              </p>
+              <div class="mt-6 flex flex-wrap justify-center gap-3">
+                @if (p.hasFilters) {
+                  <button id="catalog-empty-clear" type="button" class="btn btn-outline" (click)="clearFilters()">Clear all filters</button>
+                }
+                @if (p.search) {
+                  <button id="catalog-empty-clear-search" type="button" class="btn btn-outline" (click)="clearSearch()">Clear search</button>
+                }
+              </div>
             </div>
           }
         } @else {

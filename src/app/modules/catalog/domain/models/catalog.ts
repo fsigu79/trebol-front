@@ -1,8 +1,11 @@
 import { slugify } from '@shared/utils/slugify';
+import { SEARCH_MAX_LENGTH, searchProducts, searchTerms } from './search';
 
 /** Producto del catálogo público (backend GET /products/catalog). */
 export interface CatalogProduct {
   id: string;
+  /** Para la URL del detalle: /shop-all/<slug>. */
+  slug: string;
   name: string;
   imageUrl: string;
   isBestSeller: boolean;
@@ -23,6 +26,8 @@ export const CATALOG_PAGE_SIZE = 16;
 
 /** Estado de la página, tal como va en la URL: categoría, colores y largos por su slug. */
 export interface CatalogQuery {
+  /** Texto del buscador (?q=), tal como se escribió. Vacío = sin búsqueda. */
+  search: string;
   category: string | null;
   colors: string[];
   lengths: string[];
@@ -30,7 +35,7 @@ export interface CatalogQuery {
   page: number;
 }
 
-export const EMPTY_QUERY: CatalogQuery = { category: null, colors: [], lengths: [], sort: 'best-sellers', page: 1 };
+export const EMPTY_QUERY: CatalogQuery = { search: '', category: null, colors: [], lengths: [], sort: 'best-sellers', page: 1 };
 
 export interface FacetOption {
   slug: string;
@@ -66,6 +71,8 @@ export interface CatalogPage {
   /** Nombre de la categoría elegida, o null si es "All Products". */
   categoryName: string | null;
   hasFilters: boolean;
+  /** Lo que se buscó, si hay búsqueda. */
+  search: string | null;
 }
 
 const list = (value: string | null): string[] =>
@@ -79,6 +86,7 @@ export function parseCatalogQuery(params: Record<string, string | null>): Catalo
   const sort = CATALOG_SORTS.some((s) => s.value === params['sort']) ? (params['sort'] as CatalogSort) : 'best-sellers';
   const page = Number.parseInt(params['page'] ?? '', 10);
   return {
+    search: (params['q'] ?? '').replace(/\s+/g, ' ').trim().slice(0, SEARCH_MAX_LENGTH),
     category: params['category']?.trim() || null,
     colors: [...new Set(list(params['color']))],
     lengths: [...new Set(list(params['length']))],
@@ -90,6 +98,7 @@ export function parseCatalogQuery(params: Record<string, string | null>): Catalo
 /** Lo contrario: solo lo que no es el valor por defecto, para URLs cortas. */
 export function toQueryParams(q: CatalogQuery): Record<string, string | null> {
   return {
+    q: q.search || null,
     category: q.category,
     color: q.colors.length ? q.colors.join(',') : null,
     length: q.lengths.length ? q.lengths.join(',') : null,
@@ -125,8 +134,11 @@ export function buildCatalogPage(
   q: CatalogQuery,
   pageSize = CATALOG_PAGE_SIZE,
 ): CatalogPage {
+  // Con búsqueda, se parte de los que coinciden (ordenados por parecido); los conteos de filtros también la respetan.
+  const terms = searchTerms(q.search);
+  if (terms.length) products = searchProducts(products, q.search);
   const filtered = products.filter((p) => matchesCategory(p, q) && matchesColors(p, q) && matchesLengths(p, q));
-  const sorted = sortProducts(filtered, q.sort);
+  const sorted = terms.length && q.sort === 'best-sellers' ? filtered : sortProducts(filtered, q.sort);
   const pageCount = Math.max(1, Math.ceil(sorted.length / pageSize));
   const page = Math.min(q.page, pageCount);
   const start = (page - 1) * pageSize;
@@ -179,6 +191,7 @@ export function buildCatalogPage(
     ),
     categoryName: categoryLinks.find((c) => c.selected)?.label ?? null,
     hasFilters: !!q.category || q.colors.length > 0 || q.lengths.length > 0,
+    search: terms.length ? q.search : null,
   };
 }
 
