@@ -11,7 +11,8 @@ export type LegalDocumentKind = 'privacy-policy' | 'terms-of-use';
 export interface LegalDocumentSource {
   title: string;
   subtitle: string;
-  lastUpdated: string;
+  /** 'YYYY-MM-DD', o null si todavía no se eligió en el admin. */
+  lastUpdated: string | null;
   sections: { title: string; body: string }[];
 }
 
@@ -36,8 +37,8 @@ export interface LegalSection {
 /** Contenido de una página legal (/privacy-policy, /terms-of-use). */
 export interface LegalDocument {
   banner: { title: string; subtitle: string; image: string };
-  /** Texto tal cual se muestra después de "Last updated:" (p. ej. "December 14, 2026"). */
-  lastUpdated: string;
+  /** Lo que se muestra después de "Last updated:" ("December 14, 2026"); null: no se muestra la línea. */
+  lastUpdated: string | null;
   sections: LegalSection[];
 }
 
@@ -75,10 +76,20 @@ export function parseLegalBody(body: string): LegalBlock[] {
     );
 }
 
+/** 'YYYY-MM-DD' → "December 14, 2026" (sin correrse un día por la zona horaria). Otra cosa → null. */
+export function formatLegalDate(iso: string | null | undefined): string | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? '');
+  if (!match) return null;
+  const [year, month, day] = match.slice(1).map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
 export function toLegalDocument(source: LegalDocumentSource): LegalDocument {
   return {
     banner: { title: source.title, subtitle: source.subtitle, image: LEGAL_BANNER_IMAGE },
-    lastUpdated: source.lastUpdated,
+    lastUpdated: formatLegalDate(source.lastUpdated),
     sections: source.sections.map((s) => ({ title: s.title, blocks: parseLegalBody(s.body) })),
   };
 }
@@ -86,6 +97,7 @@ export function toLegalDocument(source: LegalDocumentSource): LegalDocument {
 /** Textos entre corchetes ("[privacy email]") que siguen sin completar: no se debe publicar así. */
 export function pendingPlaceholders(document: LegalDocument): string[] {
   const lines = document.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === 'paragraph' ? b.lines : b.items)));
-  const texts = [document.lastUpdated, ...lines.flatMap((line) => line.filter((t) => !t.href).map((t) => t.text))];
+  // Sin fecha de actualización también falta un dato: se informa como "[date]".
+  const texts = [document.lastUpdated ?? '[date]', ...lines.flatMap((line) => line.filter((t) => !t.href).map((t) => t.text))];
   return [...new Set(texts.flatMap((t) => t.match(/\[[^\]]+\]/g) ?? []))];
 }

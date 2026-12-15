@@ -4,7 +4,9 @@
 
   <article [id]="prefix + '-content'" [attr.aria-labelledby]="prefix + '-banner-title'"
     class="mx-auto max-w-[1062px] px-4 pb-16 pt-12 text-sm leading-5 text-black md:pb-[90px] md:pt-[104px]">
-    <p [id]="prefix + '-updated'"><span class="font-semibold">Last updated:</span> {{ d.lastUpdated }}</p>
+    @if (d.lastUpdated) {
+      <p [id]="prefix + '-updated'"><span class="font-semibold">Last updated:</span> {{ d.lastUpdated }}</p>
+    }
 
     @for (section of d.sections; track section.title; let i = $index) {
       @let key = prefix + '-' + (section.title | slug);

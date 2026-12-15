@@ -11,7 +11,7 @@ class Fake extends LegalDocumentRepository {
     return this.result instanceof Error ? Promise.reject(this.result) : Promise.resolve(this.result);
   }
 }
-const source = (title: string): LegalDocumentSource => ({ title, subtitle: 's', lastUpdated: 'd', sections: [{ title: 'A', body: 'x' }] });
+const source = (title: string): LegalDocumentSource => ({ title, subtitle: 's', lastUpdated: '2026-12-14', sections: [{ title: 'A', body: 'x' }] });
 
 describe('GetLegalDocumentUseCase', () => {
   it('usa el documento editado en el admin', async () => {

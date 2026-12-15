@@ -10,7 +10,7 @@ const DOCUMENTS: Record<LegalDocumentKind, LegalDocumentSource> = {
   'privacy-policy': {
     title: 'Privacy Policy',
     subtitle: 'How Trébol Roses collects, uses and protects your information.',
-    lastUpdated: '[date]',
+    lastUpdated: null,
     sections: [
       {
         title: 'Who We Are',
@@ -77,7 +77,7 @@ const DOCUMENTS: Record<LegalDocumentKind, LegalDocumentSource> = {
   'terms-of-use': {
     title: 'Terms of Use',
     subtitle: 'The terms that apply when you use the Trébol Roses website.',
-    lastUpdated: '[date]',
+    lastUpdated: null,
     sections: [
       {
         title: 'About These Terms',
