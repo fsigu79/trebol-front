@@ -105,15 +105,33 @@
         @for (video of c.videos.items; track $index) {
           @let key = 'farm-video-' + (video.title | slug);
           <li [id]="key">
-            <a [href]="safeUrl(video.url)" target="_blank" rel="noopener noreferrer" [attr.aria-label]="video.title + ' (YouTube, opens in a new tab)'"
-              class="group relative block aspect-[246/169] overflow-hidden rounded-lg bg-[#5a5a5a] lg:w-[246px]">
-              @if (video.thumbnail) {
-                <img appImgSkeleton appImgFallback [id]="key + '-image'" [src]="video.thumbnail" alt="" class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            @if (video.youtubeId; as id) {
+              @if (playing() === $index) {
+                <div class="relative aspect-[246/169] overflow-hidden rounded-lg bg-black lg:w-[246px]">
+                  <iframe [id]="key + '-player'" [src]="embedUrl(id)" [title]="video.title" class="absolute inset-0 size-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+              } @else {
+                <button type="button" (click)="playing.set($index)" [attr.aria-label]="'Play ' + video.title"
+                  class="group relative block aspect-[246/169] w-full overflow-hidden rounded-lg bg-[#5a5a5a] lg:w-[246px]">
+                  <img appImgSkeleton appImgFallback [id]="key + '-image'" [src]="poster(id)" alt="" loading="lazy"
+                    class="size-full scale-[1.22] object-cover transition-transform duration-300 group-hover:scale-[1.28]" />
+                  <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/25">
+                    <span class="flex size-12 items-center justify-center rounded-full bg-black/60 transition-colors group-hover:bg-brand">
+                      <i class="ph-fill ph-play text-xl text-white"></i>
+                    </span>
+                  </span>
+                </button>
               }
-              <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/25">
-                <i class="ph ph-play text-2xl text-white"></i>
-              </span>
-            </a>
+            } @else {
+              <a [href]="safeUrl(video.url)" target="_blank" rel="noopener noreferrer" [attr.aria-label]="video.title + ' (opens in a new tab)'"
+                class="group relative block aspect-[246/169] overflow-hidden rounded-lg bg-[#5a5a5a] lg:w-[246px]">
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/25">
+                  <i class="ph ph-play text-2xl text-white"></i>
+                </span>
+              </a>
+            }
           </li>
         }
       </ul>

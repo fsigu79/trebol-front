@@ -77,9 +77,9 @@ export class StaticFarmPageRepository extends FarmPageRepository {
         text: 'A closer look at how our flowers are grown and packed.',
         channel: { label: 'Visit Our YouTube Channel', url: CHANNEL },
         items: [
-          { title: 'Inside our greenhouses', thumbnail: '', url: CHANNEL },
-          { title: 'Harvesting our roses', thumbnail: '', url: CHANNEL },
-          { title: 'Our valley in the Andes', thumbnail: '', url: CHANNEL },
+          { title: 'Inside our greenhouses', url: CHANNEL, youtubeId: null },
+          { title: 'Harvesting our roses', url: CHANNEL, youtubeId: null },
+          { title: 'Our valley in the Andes', url: CHANNEL, youtubeId: null },
         ],
       },
       closing: {

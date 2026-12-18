@@ -19,8 +19,8 @@ const managed: ManagedFarmPage = {
     text: '',
     channel: { label: 'Channel', url: 'https://youtube.com/@trebol' },
     items: [
-      { id: '1', title: 'One', url: 'https://youtu.be/1', thumbnailUrl: 'https://api/media/v1.jpg' },
-      { id: '2', title: 'Two', url: 'https://youtu.be/2', thumbnailUrl: null },
+      { id: '1', title: 'One', url: 'https://www.youtube.com/watch?v=AHplyuSiSzg' },
+      { id: '2', title: 'Two', url: 'https://vimeo.com/2' },
     ],
   },
   closing: { title: 'Close', text: 'Now' },
@@ -48,9 +48,10 @@ describe('GetFarmPageUseCase', () => {
     // Sin imagen propia, la del sitio.
     expect(page.story.images).toEqual({ main: 'images/farm/fields.jpg', detail: 'https://api/media/d.jpg' });
     expect(page.difference.image).toBe('images/farm/worker.jpg');
-    expect(page.videos.items.map((v) => [v.title, v.thumbnail])).toEqual([
-      ['One', 'https://api/media/v1.jpg'],
-      ['Two', ''],
+    // The preview comes from YouTube; a link that isn't a YouTube video has none.
+    expect(page.videos.items.map((v) => [v.title, v.youtubeId])).toEqual([
+      ['One', 'AHplyuSiSzg'],
+      ['Two', null],
     ]);
   });
 

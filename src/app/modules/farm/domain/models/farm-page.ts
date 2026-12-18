@@ -23,8 +23,8 @@ export interface FarmPageContent {
     title: string;
     text: string;
     channel: { label: string; url: string };
-    /** thumbnail '' = sin miniatura: recuadro oscuro con el ícono de play. */
-    items: { title: string; thumbnail: string; url: string }[];
+    /** youtubeId null = not a YouTube video link: a dark box with a play icon that opens the link. */
+    items: { title: string; url: string; youtubeId: string | null }[];
   };
   closing: { title: string; text: string; primary: PageLink; secondary: PageLink };
 }
@@ -39,6 +39,31 @@ export function safeExternalUrl(url: string): string | null {
   }
 }
 
+const YOUTUBE_ID = /^[\w-]{11}$/;
+
+/** The id of a YouTube video link (watch, youtu.be, shorts, embed, live), or null if it isn't one. */
+export function youtubeVideoId(url: string): string | null {
+  let parsed: URL;
+  try {
+    parsed = new URL(url.trim());
+  } catch {
+    return null;
+  }
+  const host = parsed.hostname.replace(/^(www|m)\./, '');
+  let id: string | null = null;
+  if (host === 'youtu.be') id = parsed.pathname.split('/')[1] ?? null;
+  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    id = parsed.pathname === '/watch' ? parsed.searchParams.get('v') : (/^\/(?:embed|shorts|live)\/([^/]+)/.exec(parsed.pathname)?.[1] ?? null);
+  }
+  return id && YOUTUBE_ID.test(id) ? id : null;
+}
+
+/** The preview image YouTube publishes for a video. */
+export const youtubePoster = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+/** The privacy-enhanced player, started on click. Only for ids that passed youtubeVideoId. */
+export const youtubeEmbedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+
 type Text = { title: string; text: string };
 
 /** Lo que se edita en el admin (GET /site/farm). null en una imagen = usar la del sitio. */
@@ -52,7 +77,7 @@ export interface ManagedFarmPage {
     title: string;
     text: string;
     channel: { label: string; url: string };
-    items: { id: string; title: string; url: string; thumbnailUrl: string | null }[];
+    items: { id: string; title: string; url: string }[];
   };
   closing: Text;
   images: { banner: string | null; 'story-main': string | null; 'story-detail': string | null; difference: string | null };
@@ -96,7 +121,7 @@ export function withManagedFarm(defaults: FarmPageContent, managed: ManagedFarmP
       title: managed.videos.title,
       text: managed.videos.text,
       channel: { label: managed.videos.channel.label, url: managed.videos.channel.url },
-      items: managed.videos.items.map((v) => ({ title: v.title, url: v.url, thumbnail: v.thumbnailUrl ?? '' })),
+      items: managed.videos.items.map((v) => ({ title: v.title, url: v.url, youtubeId: youtubeVideoId(v.url) })),
     },
     closing: { ...defaults.closing, title: managed.closing.title, text: managed.closing.text },
   };
