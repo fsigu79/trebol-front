@@ -66,7 +66,7 @@ export const HERO_AUTOPLAY_MS = 7000;
             [attr.loading]="i === 0 ? null : 'lazy'"
             class="absolute inset-0 -z-10 h-full w-full object-cover"
           />
-          <div [id]="key + '-overlay'" class="absolute inset-0 -z-10 bg-gradient-to-l from-white/70 via-white/30 to-transparent max-md:bg-white/50 md:from-white/40"></div>
+          <div [id]="key + '-overlay'" class="absolute inset-0 -z-10 bg-gradient-to-l from-white/45 via-white/10 to-transparent max-md:bg-white/35 md:from-white/20"></div>
 
           <div [id]="key + '-container'" class="mx-auto flex min-h-[420px] max-w-[1440px] items-center justify-end px-4 py-16 md:min-h-[510px] md:px-[100px]">
             <div [id]="key + '-content'" class="flex max-w-[510px] flex-col items-end gap-5 text-right text-black">
