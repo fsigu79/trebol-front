@@ -4,7 +4,7 @@
   <!-- Clasificación -->
   <section id="quality-grading" aria-labelledby="quality-grading-title" class="mx-auto max-w-[1058px] px-4 pt-12 text-sm leading-6 text-black md:pt-[76px]">
     <h2 id="quality-grading-title" class="font-display text-2xl leading-9 tracking-[-0.5px] text-ink">{{ c.grading.title }}</h2>
-    <p id="quality-grading-intro" class="mt-4 md:mt-[22px]">{{ c.grading.intro }}</p>
+    @if (c.grading.intro) { <p id="quality-grading-intro" class="mt-4 md:mt-[22px]">{{ c.grading.intro }}</p> }
     <div class="-mx-4 mt-6 overflow-x-auto px-4 md:mx-0 md:mt-[22px] md:px-0">
       <table id="quality-grading-table" class="mx-auto w-full min-w-[480px] max-w-[588px] table-fixed border-collapse text-black">
         <colgroup>
@@ -18,7 +18,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (row of c.grading.table.rows; track row.parameter) {
+          @for (row of c.grading.table.rows; track $index) {
             <tr [id]="'quality-grading-' + (row.parameter | slug)" class="h-9">
               <th scope="row" class="border border-[#dedcda] bg-white px-3.5 text-left text-[11px] font-normal leading-[13px]">{{ row.parameter }}</th>
               <td class="border border-[#dedcda] bg-sand px-3 text-center text-[10px] font-semibold leading-3">{{ row.standard }}</td>
@@ -27,21 +27,21 @@
         </tbody>
       </table>
     </div>
-    <p id="quality-grading-note" class="mt-6 md:mt-[22px]">{{ c.grading.note }}</p>
+    @if (c.grading.note) { <p id="quality-grading-note" class="mt-6 md:mt-[22px]">{{ c.grading.note }}</p> }
   </section>
 
   <!-- Control diario -->
   <section id="quality-daily" aria-label="Daily quality control" class="mx-auto mt-14 max-w-[1080px] px-4 md:mt-[75px]">
     <div class="flex flex-col gap-8 bg-blush px-6 py-10 lg:h-[361px] lg:flex-row lg:items-center lg:gap-[72px] lg:py-0 lg:pl-[83px] lg:pr-0">
       <div class="flex flex-col gap-[11px] lg:w-[396px] lg:shrink-0">
-        @for (item of c.dailyControl.items; track item.title) {
+        @for (item of c.dailyControl.items; track $index) {
           @let key = 'quality-daily-' + (item.title | slug);
           <h2 [id]="key + '-title'" class="pt-1.5 text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ item.title }}</h2>
           <p [id]="key + '-text'" class="text-sm leading-5 text-black">{{ item.text }}</p>
         }
       </div>
       <div class="aspect-[410/300] w-full max-w-[410px] shrink-0 overflow-hidden bg-[#e8e8e8] max-lg:mx-auto">
-        <img appImgFallback id="quality-daily-image" [src]="c.dailyControl.image.url" [alt]="c.dailyControl.image.alt" class="size-full object-cover" />
+        <img appImgSkeleton appImgFallback id="quality-daily-image" [src]="c.dailyControl.image.url" [alt]="c.dailyControl.image.alt" class="size-full object-cover" />
       </div>
     </div>
   </section>
@@ -52,7 +52,7 @@
       <h2 id="quality-path-title" class="font-display text-2xl leading-9 tracking-[-0.5px] text-ink">{{ c.path.title }}</h2>
       <p id="quality-path-text" class="text-base leading-6 text-muted">{{ c.path.text }}</p>
       <ol id="quality-path-steps" class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:mt-[39px] lg:flex lg:items-start lg:gap-[38px]">
-        @for (step of c.path.steps; track step.title; let last = $last) {
+        @for (step of c.path.steps; track $index; let last = $last) {
           @let key = 'quality-path-' + (step.title | slug);
           <li [id]="key" class="flex flex-col items-center text-center lg:w-[213px] lg:shrink-0 lg:last:w-[231px]">
             <i aria-hidden="true" class="ph text-[45px] leading-none text-black" [class]="'ph-' + step.icon"></i>
@@ -72,7 +72,7 @@
     <h2 id="quality-cold-chain-title" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ c.coldChain.title }}</h2>
     <p id="quality-cold-chain-text" class="text-sm leading-5 text-black">{{ c.coldChain.text }}</p>
     <ul class="mt-8 grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 lg:mt-[41px] lg:flex lg:justify-center lg:gap-[26px]">
-      @for (measure of c.coldChain.measures; track measure) {
+      @for (measure of c.coldChain.measures; track $index) {
         <li [id]="'quality-cold-chain-' + (measure | slug)"
           class="flex h-[110px] w-full max-w-[280px] items-center justify-center rounded-[19px] border border-brand px-3 text-center text-sm leading-6 text-black lg:w-[225px] lg:shrink-0">
           {{ measure }}
@@ -85,14 +85,14 @@
   <section id="quality-traceability" aria-labelledby="quality-traceability-title" class="mx-auto mt-14 max-w-[1080px] px-4 md:mt-[101px]">
     <div class="flex flex-col gap-8 bg-blush px-6 py-10 lg:h-[361px] lg:flex-row lg:items-center lg:gap-[72px] lg:py-0 lg:pl-[83px] lg:pr-0">
       <div class="aspect-[410/300] w-full max-w-[410px] shrink-0 overflow-hidden bg-[#e8e8e8] max-lg:order-2 max-lg:mx-auto">
-        <img appImgFallback id="quality-traceability-image" [src]="c.traceability.image.url" [alt]="c.traceability.image.alt" class="size-full object-cover" />
+        <img appImgSkeleton appImgFallback id="quality-traceability-image" [src]="c.traceability.image.url" [alt]="c.traceability.image.alt" class="size-full object-cover" />
       </div>
       <div class="lg:w-[396px] lg:shrink-0">
         <h2 id="quality-traceability-title" class="pt-1.5 text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ c.traceability.title }}</h2>
         <div class="mt-[11px] text-sm leading-5 text-black">
           <p id="quality-traceability-intro">{{ c.traceability.intro }}</p>
           <ul id="quality-traceability-points" class="list-disc pl-5">
-            @for (point of c.traceability.points; track point) { <li>{{ point }}</li> }
+            @for (point of c.traceability.points; track $index) { <li>{{ point }}</li> }
           </ul>
           <p id="quality-traceability-outro">{{ c.traceability.outro }}</p>
         </div>
@@ -104,7 +104,7 @@
   <section id="quality-certifications" aria-labelledby="quality-certifications-title" class="mx-auto mt-14 max-w-[1080px] px-4 text-center md:mt-[76px]">
     <h2 id="quality-certifications-title" class="text-xl font-medium leading-7 tracking-[-0.15px] text-black">{{ c.certifications.title }}</h2>
     <ul class="mt-8 grid grid-cols-1 justify-items-center gap-12 md:grid-cols-2 lg:mt-[58px] lg:grid-cols-[428px_508px] lg:justify-items-stretch lg:gap-x-[112px]">
-      @for (cert of c.certifications.items; track cert.name) {
+      @for (cert of c.certifications.items; track $index) {
         @let key = 'quality-certification-' + (cert.name | slug);
         <li [id]="key" class="flex flex-col items-center">
           <img appImgFallback [id]="key + '-logo'" [src]="cert.logo" [alt]="cert.name + ' logo'" [style.width.px]="cert.logoWidth"
@@ -114,9 +114,11 @@
         </li>
       }
     </ul>
+    @if (c.certifications.affiliation.before || c.certifications.affiliation.name || c.certifications.affiliation.after) {
     <p id="quality-certifications-affiliation" class="mt-10 text-base leading-6 text-muted lg:mt-[32px]">
       {{ c.certifications.affiliation.before }} <span class="text-black">{{ c.certifications.affiliation.name }}</span>{{ c.certifications.affiliation.after }}
     </p>
+    }
   </section>
 
   <!-- Llamado final -->
