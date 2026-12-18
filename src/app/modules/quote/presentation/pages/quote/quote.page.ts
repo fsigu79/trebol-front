@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { GetProductDetailUseCase } from '@modules/catalog/application/use-cases/get-product-detail.use-case';
 import { ProductDetail, productPath } from '@modules/catalog/domain/models/product-detail';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
+import { ImgSkeleton } from '@shared/ui/img-skeleton/img-skeleton.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { SubmitQuoteUseCase } from '../../../application/use-cases/submit-quote.use-case';
 import { QuoteItem } from '../../../domain/models/quote';
@@ -27,7 +28,7 @@ const FIELD_ORDER: QuoteField[] = ['firstName', 'lastName', 'company', 'email', 
 @Component({
   selector: 'app-quote-page',
   host: { id: 'quote-page', class: 'block' },
-  imports: [RouterLink, ImgFallback, SlugPipe, CustomerFields],
+  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe, CustomerFields],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quote.page.html',
 })

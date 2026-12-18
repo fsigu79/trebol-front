@@ -62,6 +62,18 @@ body {
     @apply block rounded bg-[#ececec] motion-safe:animate-pulse;
   }
 
+  /* Foto de producto descargándose (directiva appImgSkeleton): el contenedor late y la foto
+     aparece con un fundido. El fondo del contenedor (si tiene) se respeta. */
+  .img-skeleton {
+    @apply bg-[#ececec] motion-safe:animate-pulse;
+  }
+  img[appimgskeleton] {
+    transition: opacity 300ms ease, transform 500ms ease;
+  }
+  img[appimgskeleton][data-loading] {
+    opacity: 0;
+  }
+
   /* Heading/H1 — Josefin Sans 36/36 */
   .heading-1 {
     @apply font-display text-[28px] leading-[1.15] tracking-[-0.5px] md:text-[36px] md:leading-9;

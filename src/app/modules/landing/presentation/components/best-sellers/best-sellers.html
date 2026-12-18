@@ -32,7 +32,7 @@
         <a [id]="key + '-link'" [routerLink]="product.href" class="group block overflow-hidden rounded border border-line bg-white">
           <div [id]="key + '-media'" class="flex h-[302px] items-center justify-center border-b border-line bg-[#f5f5f5] p-4">
             <img
-              appImgFallback
+              appImgSkeleton appImgFallback
               [id]="key + '-image'"
               [src]="product.image"
               [alt]="product.name"

@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
+import { ImgSkeleton } from '@shared/ui/img-skeleton/img-skeleton.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { map } from 'rxjs';
 import { QuoteListStore } from '@modules/quote/presentation/quote-list.store';
@@ -26,7 +27,7 @@ import {
 @Component({
   selector: 'app-catalog-page',
   host: { id: 'catalog-page', class: 'block' },
-  imports: [RouterLink, ImgFallback, SlugPipe],
+  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './catalog.page.html',
 })

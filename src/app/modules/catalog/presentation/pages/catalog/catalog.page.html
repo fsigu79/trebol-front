@@ -220,7 +220,7 @@
                   <a [id]="key + '-card'" [routerLink]="productPath(product)" class="block h-full overflow-hidden rounded border border-line bg-white transition-shadow hover:shadow-[0_6px_20px_rgba(0,0,0,0.06)]">
                     <div [id]="key + '-media'" class="relative flex aspect-[217/249] items-center justify-center overflow-hidden bg-[#f5f5f5] p-3">
                       <img
-                        appImgFallback
+                        appImgSkeleton appImgFallback
                         [id]="key + '-image'"
                         [src]="product.imageUrl"
                         [alt]="product.name"

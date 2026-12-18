@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { QuoteListStore } from '@modules/quote/presentation/quote-list.store';
 import { NotFound } from '@shared/ui/not-found/not-found';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
+import { ImgSkeleton } from '@shared/ui/img-skeleton/img-skeleton.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { slugify } from '@shared/utils/slugify';
 import { GetProductDetailUseCase } from '../../../application/use-cases/get-product-detail.use-case';
@@ -17,7 +18,7 @@ import { descriptionParagraphs, productPath } from '../../../domain/models/produ
 @Component({
   selector: 'app-product-detail-page',
   host: { id: 'product-detail-page', class: 'block' },
-  imports: [RouterLink, ImgFallback, SlugPipe, NotFound],
+  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe, NotFound],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-detail.page.html',
 })

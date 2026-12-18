@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationStart, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
+import { ImgSkeleton } from '@shared/ui/img-skeleton/img-skeleton.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { GetCatalogUseCase } from '../../../application/use-cases/get-catalog.use-case';
 import { CATALOG_PATH } from '../../../domain/models/products-menu';
@@ -27,7 +28,7 @@ const TRIGGER_ID = 'header-search-button';
     '(document:click)': 'closeOnOutsideClick($event)',
     '(document:keydown.escape)': 'closeAndFocusTrigger()',
   },
-  imports: [RouterLink, ImgFallback, SlugPipe],
+  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './search-panel.html',
 })

@@ -28,7 +28,7 @@
       <section id="product-gallery" aria-label="Photos" class="min-w-0">
         <div id="product-gallery-main" class="mx-auto flex xl:ml-[37px] aspect-square w-full max-w-[513px] items-center justify-center overflow-hidden bg-[#f5f5f5]">
           @if (p.images[selected()]; as image) {
-            <img appImgFallback id="product-gallery-main-image" [src]="image.url" [alt]="p.name" class="size-full object-contain" />
+            <img appImgSkeleton appImgFallback id="product-gallery-main-image" [src]="image.url" [alt]="p.name" class="size-full object-contain" />
           }
         </div>
 
@@ -50,7 +50,7 @@
                     [attr.aria-current]="i === selected() ? 'true' : null"
                     (click)="select(i)"
                   >
-                    <img appImgFallback [src]="image.url" alt="" loading="lazy" class="size-[90px] bg-[#f5f5f5] object-cover" />
+                    <img appImgSkeleton appImgFallback [src]="image.url" alt="" loading="lazy" class="size-[90px] bg-[#f5f5f5] object-cover" />
                   </button>
                 </li>
               }

@@ -8,13 +8,14 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
+import { ImgSkeleton } from '@shared/ui/img-skeleton/img-skeleton.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { BestSellersSection } from '../../../domain/models/landing-content';
 
 @Component({
   selector: 'app-best-sellers',
   host: { id: 'best-sellers', class: 'block' },
-  imports: [RouterLink, ImgFallback, SlugPipe],
+  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './best-sellers.html',
   styles: `
