@@ -19,6 +19,7 @@ import {
   parseCatalogQuery,
   toQueryParams,
 } from '../../../domain/models/catalog';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 /**
  * "All Products": catálogo con categorías, filtros de color y largo, orden y paginación.
@@ -27,7 +28,7 @@ import {
 @Component({
   selector: 'app-catalog-page',
   host: { id: 'catalog-page', class: 'block' },
-  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe],
+  imports: [MediaImg, RouterLink, ImgFallback, ImgSkeleton, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './catalog.page.html',
 })

@@ -9,6 +9,7 @@ import { GetCatalogUseCase } from '../../../application/use-cases/get-catalog.us
 import { CATALOG_PATH } from '../../../domain/models/products-menu';
 import { productPath } from '../../../domain/models/product-detail';
 import { SEARCH_MAX_LENGTH, normalizeSearch, relatedSearches, searchProducts } from '../../../domain/models/search';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 /** Productos que se muestran en el panel (el resto, con "View all N results"). */
 const PREVIEW = 5;
@@ -28,7 +29,7 @@ const TRIGGER_ID = 'header-search-button';
     '(document:click)': 'closeOnOutsideClick($event)',
     '(document:keydown.escape)': 'closeAndFocusTrigger()',
   },
-  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe],
+  imports: [MediaImg, RouterLink, ImgFallback, ImgSkeleton, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './search-panel.html',
 })

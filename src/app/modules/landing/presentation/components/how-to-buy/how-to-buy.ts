@@ -2,17 +2,18 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { HowToBuySection } from '../../../domain/models/landing-content';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 @Component({
   selector: 'app-how-to-buy',
   host: { id: 'how-to-buy', class: 'block' },
-  imports: [ImgFallback, SlugPipe],
+  imports: [MediaImg, ImgFallback, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="how-to-buy-section" class="container-site py-16 lg:pt-[64px] lg:pb-[64px]">
       <div id="how-to-buy-card" class="grid items-center bg-blush xl:grid-cols-[556px_1fr]">
         <div id="how-to-buy-media" class="h-[300px] bg-placeholder md:h-[415px]">
-          <img id="how-to-buy-image" appImgFallback [src]="data().image" alt="" loading="lazy" class="h-full w-full object-cover" />
+          <img id="how-to-buy-image" appMedia appImgFallback [src]="data().image" sizes="(min-width: 1280px) 556px, 100vw" alt="" class="h-full w-full object-cover" />
         </div>
 
         <div id="how-to-buy-content" class="flex flex-col items-start px-6 py-10 text-left xl:items-end xl:text-right xl:pt-1.5 xl:pb-0 xl:pl-[37px] xl:pr-[46px]">

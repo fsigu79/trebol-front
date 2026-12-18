@@ -2,20 +2,22 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { CertificationsSection } from '../../../domain/models/landing-content';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 @Component({
   selector: 'app-certifications',
   host: { id: 'certifications', class: 'block' },
-  imports: [ImgFallback, SlugPipe],
+  imports: [MediaImg, ImgFallback, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="certifications-section" class="relative isolate overflow-hidden bg-[#666666] text-white">
       <img
         id="certifications-image"
+        appMedia
         appImgFallback
         [src]="data().image"
+        sizes="100vw"
         alt=""
-        loading="lazy"
         class="absolute inset-0 -z-10 h-full w-full object-cover"
       />
       <div

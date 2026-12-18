@@ -77,7 +77,7 @@
                 [class.border-line]="row.detail !== null" [class.border-[#e9b9b3]]="row.detail === null" [class.bg-[#fff8f7]]="row.detail === null">
                 <a [id]="key + '-image-link'" [routerLink]="row.detail ? productPath(row.detail) : null" tabindex="-1" aria-hidden="true"
                   class="flex size-[86px] shrink-0 items-center justify-center overflow-hidden bg-[#f5f5f5] md:size-[113px]">
-                  <img appImgSkeleton appImgFallback [id]="key + '-image'" [src]="row.item.imageUrl" alt="" class="size-full object-cover" [class.opacity-50]="row.detail === null" />
+                  <img appMedia appImgSkeleton appImgFallback [id]="key + '-image'" [src]="row.item.imageUrl" sizes="113px" alt="" class="size-full object-cover" [class.opacity-50]="row.detail === null" />
                 </a>
                 <div class="min-w-0 flex-1">
                   <h3 [id]="key + '-title'" class="text-base font-medium leading-6 text-black">

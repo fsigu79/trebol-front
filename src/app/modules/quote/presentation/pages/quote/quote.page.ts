@@ -11,6 +11,7 @@ import { QUOTE_LIMITS, QuoteErrors, QuoteField, QuoteRequestInput, UnavailablePr
 import { CustomerFields } from '../../components/customer-fields/customer-fields';
 import { CustomerForm } from '../../customer-form';
 import { QuoteListStore } from '../../quote-list.store';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 /** Un producto de la lista con sus opciones ya cargadas (null = ya no está publicado). */
 interface QuoteRow {
@@ -28,7 +29,7 @@ const FIELD_ORDER: QuoteField[] = ['firstName', 'lastName', 'company', 'email', 
 @Component({
   selector: 'app-quote-page',
   host: { id: 'quote-page', class: 'block' },
-  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe, CustomerFields],
+  imports: [MediaImg, RouterLink, ImgFallback, ImgSkeleton, SlugPipe, CustomerFields],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quote.page.html',
 })

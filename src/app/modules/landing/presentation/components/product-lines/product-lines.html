@@ -16,11 +16,12 @@
             [class]="column.length > 1 ? 'h-[240px]' : 'h-[320px] md:h-[513px]'"
           >
             <img
+              appMedia
               appImgFallback
               [id]="key + '-image'"
               [src]="line.image"
+              sizes="(min-width: 768px) 33vw, 100vw"
               [alt]="line.name"
-              loading="lazy"
               class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div [id]="key + '-overlay'" class="absolute inset-x-0 bottom-0 h-[154px] bg-gradient-to-b from-black/0 to-black/80"></div>

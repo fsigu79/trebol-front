@@ -32,11 +32,11 @@
         <a [id]="key + '-link'" [routerLink]="product.href" class="group block overflow-hidden rounded border border-line bg-white">
           <div [id]="key + '-media'" class="flex h-[302px] items-center justify-center border-b border-line bg-[#f5f5f5] p-4">
             <img
-              appImgSkeleton appImgFallback
+              appMedia appImgSkeleton appImgFallback
               [id]="key + '-image'"
               [src]="product.image"
+              sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 75vw"
               [alt]="product.name"
-              loading="lazy"
               class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
             />
           </div>

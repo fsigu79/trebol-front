@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { ProductLine, ProductLinesSection } from '../../../domain/models/landing-content';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 @Component({
   selector: 'app-product-lines',
   host: { id: 'product-lines', class: 'block' },
-  imports: [ImgFallback, SlugPipe],
+  imports: [MediaImg, ImgFallback, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-lines.html',
 })

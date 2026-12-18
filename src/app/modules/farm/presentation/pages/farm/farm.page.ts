@@ -7,12 +7,13 @@ import { PageBanner } from '@shared/ui/page-banner/page-banner';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { GetFarmPageUseCase } from '../../../application/use-cases/get-farm-page.use-case';
 import { safeExternalUrl, youtubeEmbedUrl, youtubePoster } from '../../../domain/models/farm-page';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 /** "Our Farm" (/our-farm): cifras, historia, pilares, diferenciales (acordeón), videos y llamado a cotizar. */
 @Component({
   selector: 'app-farm-page',
   host: { id: 'farm-page', class: 'block' },
-  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe, PageBanner],
+  imports: [MediaImg, RouterLink, ImgFallback, ImgSkeleton, SlugPipe, PageBanner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './farm.page.html',
 })

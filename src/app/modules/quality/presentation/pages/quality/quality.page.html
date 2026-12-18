@@ -41,7 +41,7 @@
         }
       </div>
       <div class="aspect-[410/300] w-full max-w-[410px] shrink-0 overflow-hidden bg-[#e8e8e8] max-lg:mx-auto">
-        <img appImgSkeleton appImgFallback id="quality-daily-image" [src]="c.dailyControl.image.url" [alt]="c.dailyControl.image.alt" class="size-full object-cover" />
+        <img appMedia appImgSkeleton appImgFallback id="quality-daily-image" [src]="c.dailyControl.image.url" sizes="(min-width: 480px) 410px, 100vw" [alt]="c.dailyControl.image.alt" class="size-full object-cover" />
       </div>
     </div>
   </section>
@@ -85,7 +85,7 @@
   <section id="quality-traceability" aria-labelledby="quality-traceability-title" class="mx-auto mt-14 max-w-[1080px] px-4 md:mt-[101px]">
     <div class="flex flex-col gap-8 bg-blush px-6 py-10 lg:h-[361px] lg:flex-row lg:items-center lg:gap-[72px] lg:py-0 lg:pl-[83px] lg:pr-0">
       <div class="aspect-[410/300] w-full max-w-[410px] shrink-0 overflow-hidden bg-[#e8e8e8] max-lg:order-2 max-lg:mx-auto">
-        <img appImgSkeleton appImgFallback id="quality-traceability-image" [src]="c.traceability.image.url" [alt]="c.traceability.image.alt" class="size-full object-cover" />
+        <img appMedia appImgSkeleton appImgFallback id="quality-traceability-image" [src]="c.traceability.image.url" sizes="(min-width: 480px) 410px, 100vw" [alt]="c.traceability.image.alt" class="size-full object-cover" />
       </div>
       <div class="lg:w-[396px] lg:shrink-0">
         <h2 id="quality-traceability-title" class="pt-1.5 text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ c.traceability.title }}</h2>
@@ -107,7 +107,7 @@
       @for (cert of c.certifications.items; track $index) {
         @let key = 'quality-certification-' + (cert.name | slug);
         <li [id]="key" class="flex flex-col items-center">
-          <img appImgFallback [id]="key + '-logo'" [src]="cert.logo" [alt]="cert.name + ' logo'" [style.width.px]="cert.logoWidth"
+          <img appMedia appImgFallback [id]="key + '-logo'" [src]="cert.logo" sizes="400px" [alt]="cert.name + ' logo'" [style.width.px]="cert.logoWidth"
             class="h-[200px] max-w-full object-contain brightness-0 opacity-90" />
           <h3 [id]="key + '-name'" class="mt-[49px] font-display text-2xl leading-9 tracking-[-0.5px] text-ink">{{ cert.name }}</h3>
           <p [id]="key + '-text'" class="mt-[15px] max-w-[470px] text-base leading-6 text-muted" [class]="$first ? 'lg:max-w-[396px]' : ''">{{ cert.text }}</p>

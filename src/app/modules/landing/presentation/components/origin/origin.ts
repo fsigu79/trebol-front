@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
 import { OriginSection } from '../../../domain/models/landing-content';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 @Component({
   selector: 'app-origin',
   host: { id: 'origin', class: 'block' },
-  imports: [ImgFallback],
+  imports: [MediaImg, ImgFallback],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="origin-section" class="container-site pb-16 lg:pb-[64px]">
@@ -17,7 +18,7 @@ import { OriginSection } from '../../../domain/models/landing-content';
           <a id="origin-cta" [href]="data().cta.href" class="btn btn-outline mt-10 w-full max-w-[297px]">{{ data().cta.label }}</a>
         </div>
         <div id="origin-media" class="h-[300px] bg-placeholder md:h-[420px]">
-          <img id="origin-image" appImgFallback [src]="data().image" alt="" loading="lazy" class="h-full w-full object-cover" />
+          <img id="origin-image" appMedia appImgFallback [src]="data().image" sizes="(min-width: 1024px) 554px, 100vw" alt="" class="h-full w-full object-cover" />
         </div>
       </div>
     </section>

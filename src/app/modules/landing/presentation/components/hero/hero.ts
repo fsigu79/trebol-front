@@ -11,6 +11,7 @@ import {
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { HeroSection } from '../../../domain/models/landing-content';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 /** Tiempo de cada slide antes de pasar al siguiente. */
 export const HERO_AUTOPLAY_MS = 7000;
@@ -33,7 +34,7 @@ export const HERO_AUTOPLAY_MS = 7000;
     '(keydown.arrowleft)': 'previous()',
     '(keydown.arrowright)': 'next()',
   },
-  imports: [ImgFallback, SlugPipe],
+  imports: [MediaImg, ImgFallback, SlugPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
@@ -59,11 +60,12 @@ export const HERO_AUTOPLAY_MS = 7000;
                así que conviene subirla con las flores a la izquierda -->
           <img
             [id]="key + '-image'"
+            appMedia
             appImgFallback
             [src]="slide.image"
+            sizes="100vw"
+            [priority]="i === 0"
             alt=""
-            [attr.fetchpriority]="i === 0 ? 'high' : null"
-            [attr.loading]="i === 0 ? null : 'lazy'"
             class="absolute inset-0 -z-10 h-full w-full object-cover"
           />
           <div [id]="key + '-overlay'" class="absolute inset-0 -z-10 bg-gradient-to-l from-white/45 via-white/10 to-transparent max-md:bg-white/35 md:from-white/20"></div>

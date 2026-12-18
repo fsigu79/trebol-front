@@ -11,6 +11,7 @@ import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { PageBanner } from '@shared/ui/page-banner/page-banner';
 import { GetContactPageUseCase } from '../../../application/use-cases/get-contact-page.use-case';
 import { mapEmbedUrl, mapLinkUrl, whatsappUrl } from '../../../domain/models/contact-page';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 const FIELD_ORDER: Exclude<QuoteField, 'products'>[] = ['firstName', 'lastName', 'company', 'email', 'country', 'phone', 'importsFromEcuador', 'message'];
 
@@ -21,7 +22,7 @@ const FIELD_ORDER: Exclude<QuoteField, 'products'>[] = ['firstName', 'lastName',
 @Component({
   selector: 'app-contact-page',
   host: { id: 'contact-page', class: 'block' },
-  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe, CustomerFields, PageBanner],
+  imports: [MediaImg, RouterLink, ImgFallback, ImgSkeleton, SlugPipe, CustomerFields, PageBanner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.page.html',
 })

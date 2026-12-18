@@ -10,6 +10,7 @@ import { slugify } from '@shared/utils/slugify';
 import { GetProductDetailUseCase } from '../../../application/use-cases/get-product-detail.use-case';
 import { CATALOG_PATH } from '../../../domain/models/products-menu';
 import { descriptionParagraphs, productPath } from '../../../domain/models/product-detail';
+import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 /**
  * Detalle de un producto: /:category/:slug (p. ej. /tinted-roses/lavander-mix-box-rose; sin categoría, /shop-all/:slug). Galería con miniaturas, colores, largos y cajas en que se
@@ -18,7 +19,7 @@ import { descriptionParagraphs, productPath } from '../../../domain/models/produ
 @Component({
   selector: 'app-product-detail-page',
   host: { id: 'product-detail-page', class: 'block' },
-  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe, NotFound],
+  imports: [MediaImg, RouterLink, ImgFallback, ImgSkeleton, SlugPipe, NotFound],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-detail.page.html',
 })

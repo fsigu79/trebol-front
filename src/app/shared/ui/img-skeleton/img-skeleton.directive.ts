@@ -25,7 +25,7 @@ export class ImgSkeleton {
 
     // Otra foto en el mismo <img>: el esqueleto vuelve hasta que cargue.
     const observer = new MutationObserver(() => this.loading.set(!this.img.complete));
-    observer.observe(this.img, { attributes: true, attributeFilter: ['src'] });
+    observer.observe(this.img, { attributes: true, attributeFilter: ['src', 'srcset'] });
     inject(DestroyRef).onDestroy(() => observer.disconnect());
 
     afterRenderEffect(() => {

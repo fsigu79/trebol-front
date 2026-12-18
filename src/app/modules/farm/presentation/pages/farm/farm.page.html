@@ -19,10 +19,10 @@
     <section id="farm-story" aria-labelledby="farm-story-title" class="mt-14 flex flex-col gap-10 md:mt-[76px] lg:flex-row lg:gap-[45px] xl:ml-[127px]">
       <div id="farm-story-images" class="relative mx-auto aspect-[535/618] w-full max-w-[535px] shrink-0 lg:mx-0 lg:w-[535px]">
         <div class="absolute left-0 top-0 h-[70.9%] w-[75.7%] overflow-hidden rounded-2xl bg-[#e8e8e8]">
-          <img appImgSkeleton appImgFallback id="farm-story-image-main" [src]="c.story.images.main" alt="Our greenhouses in the Andean valley" class="size-full object-cover" />
+          <img appMedia appImgSkeleton appImgFallback id="farm-story-image-main" [src]="c.story.images.main" sizes="(min-width: 640px) 405px, 76vw" alt="Our greenhouses in the Andean valley" class="size-full object-cover" />
         </div>
         <div class="absolute left-[51.4%] top-[48.9%] h-[51.1%] w-[48.6%] overflow-hidden rounded-2xl bg-[#dcdcdc] shadow-[0_8px_12px_6px_rgba(0,0,0,0.15),0_4px_4px_rgba(0,0,0,0.3)]">
-          <img appImgSkeleton appImgFallback id="farm-story-image-detail" [src]="c.story.images.detail" alt="Freshly cut roses" class="size-full object-cover" />
+          <img appMedia appImgSkeleton appImgFallback id="farm-story-image-detail" [src]="c.story.images.detail" sizes="(min-width: 640px) 260px, 49vw" alt="Freshly cut roses" class="size-full object-cover" />
         </div>
       </div>
 
@@ -83,7 +83,7 @@
         </div>
       </div>
       <div class="mx-auto aspect-[525/528] w-full max-w-[525px] overflow-hidden rounded-2xl bg-[#e8e8e8] lg:mx-0 lg:w-[525px]">
-        <img appImgSkeleton appImgFallback id="farm-difference-image" [src]="c.difference.image" alt="A member of our team holding freshly cut roses" class="size-full object-cover" />
+        <img appMedia appImgSkeleton appImgFallback id="farm-difference-image" [src]="c.difference.image" sizes="(min-width: 640px) 525px, 100vw" alt="A member of our team holding freshly cut roses" class="size-full object-cover" />
       </div>
     </section>
   </div>
@@ -115,7 +115,7 @@
               } @else {
                 <button type="button" (click)="playing.set($index)" [attr.aria-label]="'Play ' + video.title"
                   class="group relative block aspect-[246/169] w-full overflow-hidden rounded-lg bg-[#5a5a5a] lg:w-[246px]">
-                  <img appImgSkeleton appImgFallback [id]="key + '-image'" [src]="poster(id)" alt="" loading="lazy"
+                  <img appMedia appImgSkeleton appImgFallback [id]="key + '-image'" [src]="poster(id)" alt=""
                     class="size-full scale-[1.22] object-cover transition-transform duration-300 group-hover:scale-[1.28]" />
                   <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/25">
                     <span class="flex size-12 items-center justify-center rounded-full bg-black/60 transition-colors group-hover:bg-brand">

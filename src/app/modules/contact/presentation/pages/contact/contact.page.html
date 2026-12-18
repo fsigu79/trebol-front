@@ -62,7 +62,7 @@
           <li [id]="key" class="flex flex-col items-center gap-4 sm:flex-row sm:gap-0">
             <div class="flex h-[255px] w-[231px] shrink-0 items-center justify-center overflow-hidden bg-[#f5f5f5]">
               @if (person.photo) {
-                <img appImgSkeleton appImgFallback [id]="key + '-photo'" [src]="person.photo" [alt]="person.name" class="size-full object-cover" />
+                <img appMedia appImgSkeleton appImgFallback [id]="key + '-photo'" [src]="person.photo" sizes="231px" [alt]="person.name" class="size-full object-cover" />
               } @else {
                 <i [id]="key + '-photo-placeholder'" aria-hidden="true" class="ph ph-user text-[72px] text-[#c9c9c9]"></i>
               }
