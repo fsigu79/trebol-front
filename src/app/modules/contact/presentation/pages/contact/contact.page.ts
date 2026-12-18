@@ -6,6 +6,7 @@ import { QUOTE_LIMITS, QuoteErrors, QuoteField, QuoteRequestInput, validateQuote
 import { CustomerFields } from '@modules/quote/presentation/components/customer-fields/customer-fields';
 import { CustomerForm } from '@modules/quote/presentation/customer-form';
 import { ImgFallback } from '@shared/ui/img-fallback/img-fallback.directive';
+import { ImgSkeleton } from '@shared/ui/img-skeleton/img-skeleton.directive';
 import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { PageBanner } from '@shared/ui/page-banner/page-banner';
 import { GetContactPageUseCase } from '../../../application/use-cases/get-contact-page.use-case';
@@ -20,7 +21,7 @@ const FIELD_ORDER: Exclude<QuoteField, 'products'>[] = ['firstName', 'lastName',
 @Component({
   selector: 'app-contact-page',
   host: { id: 'contact-page', class: 'block' },
-  imports: [RouterLink, ImgFallback, SlugPipe, CustomerFields, PageBanner],
+  imports: [RouterLink, ImgFallback, ImgSkeleton, SlugPipe, CustomerFields, PageBanner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.page.html',
 })

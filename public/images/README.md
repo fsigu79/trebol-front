@@ -25,10 +25,7 @@ Recomendado: fotos en JPG/WebP de máx. ~2400px de ancho; productos en PNG con f
 
 ## Contact Us (`/contact`)
 
-| Archivo | Asset en Figma | Sección |
-|---|---|---|
-| `contact/juana-cabrera.jpg` | image 64 (foto de Juana Cabrera) | Our Sales Team (231×255) |
-| `contact/thais-espinosa.jpg` | image 65 (foto de Thais Espinosa) | Our Sales Team (231×255) |
+El banner y las fotos del equipo de ventas se suben desde el admin (Website › Contact Us). Sin foto se muestra un ícono.
 
 ## Get Your Quote — confirmación
 

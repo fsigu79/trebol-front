@@ -54,14 +54,18 @@
     <section id="contact-team" aria-labelledby="contact-team-title" class="py-14 md:pb-8 md:pt-[90px]">
       <header class="text-center">
         <h2 id="contact-team-title" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ c.team.title }}</h2>
-        <p id="contact-team-subtitle" class="text-sm leading-6 text-black">{{ c.team.subtitle }}</p>
+        @if (c.team.subtitle) { <p id="contact-team-subtitle" class="text-sm leading-6 text-black">{{ c.team.subtitle }}</p> }
       </header>
       <ul id="contact-team-list" class="mx-auto mt-10 grid max-w-[1055px] gap-10 md:mt-[36px] lg:grid-cols-2 lg:gap-x-[101px] xl:-translate-x-[1px]">
-        @for (person of c.team.people; track person.name) {
+        @for (person of c.team.people; track person.id ?? person.name) {
           @let key = 'contact-team-' + (person.name | slug);
           <li [id]="key" class="flex flex-col items-center gap-4 sm:flex-row sm:gap-0">
-            <div class="h-[255px] w-[231px] shrink-0 overflow-hidden bg-[#f5f5f5]">
-              <img appImgFallback [id]="key + '-photo'" [src]="person.photo" [alt]="person.name" class="size-full object-cover" />
+            <div class="flex h-[255px] w-[231px] shrink-0 items-center justify-center overflow-hidden bg-[#f5f5f5]">
+              @if (person.photo) {
+                <img appImgSkeleton appImgFallback [id]="key + '-photo'" [src]="person.photo" [alt]="person.name" class="size-full object-cover" />
+              } @else {
+                <i [id]="key + '-photo-placeholder'" aria-hidden="true" class="ph ph-user text-[72px] text-[#c9c9c9]"></i>
+              }
             </div>
             <div class="w-[246px] text-center sm:self-start sm:pt-[70px]">
               <h3 [id]="key + '-name'" class="font-display text-2xl leading-[37px] tracking-[-0.5px] text-ink">{{ person.name }}</h3>
@@ -79,9 +83,11 @@
           </li>
         }
       </ul>
-      <p id="contact-hours" class="mt-8 text-center text-base leading-6 text-black md:mt-[30px]">
-        {{ c.hours.label }} <span class="text-muted">{{ c.hours.text }}</span>
-      </p>
+      @if (c.hours.label || c.hours.text) {
+        <p id="contact-hours" class="mt-8 text-center text-base leading-6 text-black md:mt-[30px]">
+          {{ c.hours.label }} <span class="text-muted">{{ c.hours.text }}</span>
+        </p>
+      }
     </section>
 
     <hr class="mx-auto max-w-[1053px] border-t border-[#d1d5db]" />

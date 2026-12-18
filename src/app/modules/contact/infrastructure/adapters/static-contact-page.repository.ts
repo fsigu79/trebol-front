@@ -2,9 +2,7 @@ import { Injectable } from '@angular/core';
 import { ContactPageContent } from '../../domain/models/contact-page';
 import { ContactPageRepository } from '../../domain/ports/contact-page.repository';
 
-const IMG = 'images/contact';
-
-/** Contenido del diseño. Para editarlo desde el admin, otro adaptador del mismo puerto (y cambiarlo en contact-page.providers.ts). */
+/** Contenido del diseño: se usa tal cual si el backend falla, y debajo de lo editado en el admin. */
 @Injectable()
 export class StaticContactPageRepository extends ContactPageRepository {
   override async get(): Promise<ContactPageContent> {
@@ -28,14 +26,14 @@ export class StaticContactPageRepository extends ContactPageRepository {
             role: 'Head of Sales',
             whatsapp: '+593 99 869 8662',
             email: 'ventas@trebolroses.com',
-            photo: `${IMG}/juana-cabrera.jpg`,
+            photo: '', // las fotos se suben desde el admin
           },
           {
             name: 'Thais Espinosa',
             role: 'Sales Assistant',
             whatsapp: '+593 98 382 8738',
             email: 'ventas@trebolroses.com',
-            photo: `${IMG}/thais-espinosa.jpg`,
+            photo: '',
           },
         ],
       },
