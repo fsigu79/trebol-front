@@ -55,7 +55,8 @@ export const HERO_AUTOPLAY_MS = 7000;
           [attr.aria-roledescription]="many() ? 'slide' : null"
           [attr.aria-label]="many() ? i + 1 + ' of ' + slides().length : null"
         >
-          <!-- En el diseño la foto está espejada: las flores a la izquierda, el texto a la derecha -->
+          <!-- La foto se muestra tal como se sube en el admin (sin espejar): el texto va a la derecha,
+               así que conviene subirla con las flores a la izquierda -->
           <img
             [id]="key + '-image'"
             appImgFallback
@@ -63,7 +64,7 @@ export const HERO_AUTOPLAY_MS = 7000;
             alt=""
             [attr.fetchpriority]="i === 0 ? 'high' : null"
             [attr.loading]="i === 0 ? null : 'lazy'"
-            class="absolute inset-0 -z-10 h-full w-full -scale-x-100 object-cover"
+            class="absolute inset-0 -z-10 h-full w-full object-cover"
           />
           <div [id]="key + '-overlay'" class="absolute inset-0 -z-10 bg-gradient-to-l from-white/70 via-white/30 to-transparent max-md:bg-white/50 md:from-white/40"></div>
 
