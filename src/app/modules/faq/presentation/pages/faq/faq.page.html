@@ -2,16 +2,16 @@
   <app-page-banner id="faq-banner" prefix="faq-banner" [title]="c.banner.title" [subtitle]="c.banner.subtitle" [image]="c.banner.image" />
 
   <div id="faq-container" class="mx-auto max-w-[1058px] px-4 pt-12 md:pt-[104px]">
-    @for (section of c.sections; track section.title; let first = $first) {
+    @for (section of c.sections; track $index; let first = $first) {
       @let key = 'faq-' + (section.title | slug);
       <section [id]="key" [attr.aria-labelledby]="key + '-title'" [class]="first ? '' : 'mt-10 md:mt-6'">
         <h2 [id]="key + '-title'" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ section.title }}</h2>
         <div class="mt-4 flex flex-col gap-5 md:mt-[21px]">
-          @for (item of section.items; track item.question) {
+          @for (item of section.items; track $index) {
             @let itemKey = 'faq-' + (item.question | slug);
             <div [id]="itemKey">
               <h3 [id]="itemKey + '-question'" class="text-base font-semibold leading-5 text-black">{{ item.question }}</h3>
-              <p [id]="itemKey + '-answer'" class="mt-1 text-sm leading-5 text-black md:mt-0">{{ item.answer }}</p>
+              <p [id]="itemKey + '-answer'" class="mt-1 whitespace-pre-line text-sm leading-5 text-black md:mt-0">{{ item.answer }}</p>
             </div>
           }
         </div>
