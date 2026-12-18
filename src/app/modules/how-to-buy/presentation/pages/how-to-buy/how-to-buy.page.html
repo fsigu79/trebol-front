@@ -9,7 +9,7 @@
         <h2 [id]="key + '-title'" class="text-xl font-medium leading-[30px] tracking-[-0.15px] text-black">{{ path.title }}</h2>
         <ol class="mt-8 flex flex-col items-center gap-10 md:mt-[37px] lg:flex-row lg:items-start lg:justify-center"
           [class]="path.steps.length > 3 ? 'lg:gap-[46px]' : 'lg:gap-[102px]'">
-          @for (step of path.steps; track step.title; let i = $index) {
+          @for (step of path.steps; track $index; let i = $index) {
             @let stepKey = key + '-' + (step.title | slug);
             <li [id]="stepKey" class="flex w-full max-w-[280px] flex-col items-center text-center lg:w-fit lg:min-w-[176px] lg:max-w-[227px]">
               <span aria-hidden="true" class="flex size-[79px] items-center justify-center rounded-full bg-[#f5f1ed]">
