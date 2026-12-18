@@ -5,7 +5,7 @@
     <!-- Cifras -->
     <section id="farm-stats" aria-label="At a glance" class="mt-12 md:mt-[73px]">
       <dl class="mx-auto grid max-w-[1133px] grid-cols-2 gap-y-8 lg:flex lg:items-center lg:justify-center lg:gap-[9px] xl:translate-x-[0.5px]">
-        @for (stat of c.stats; track stat.label; let i = $index; let last = $last) {
+        @for (stat of c.stats; track $index; let last = $last) {
           <div [id]="'farm-stat-' + (stat.label | slug)" class="flex flex-col items-center gap-2.5 text-center lg:w-[274px] lg:first:w-[261px] lg:last:w-[270px]">
             <dd class="order-1 text-[28px] font-semibold leading-6 text-black md:text-[32px]">{{ stat.value }}</dd>
             <dt class="order-2 text-sm leading-6 text-black">{{ stat.label }}</dt>
@@ -19,10 +19,10 @@
     <section id="farm-story" aria-labelledby="farm-story-title" class="mt-14 flex flex-col gap-10 md:mt-[76px] lg:flex-row lg:gap-[45px] xl:ml-[127px]">
       <div id="farm-story-images" class="relative mx-auto aspect-[535/618] w-full max-w-[535px] shrink-0 lg:mx-0 lg:w-[535px]">
         <div class="absolute left-0 top-0 h-[70.9%] w-[75.7%] overflow-hidden rounded-2xl bg-[#e8e8e8]">
-          <img appImgFallback id="farm-story-image-main" [src]="c.story.images.main" alt="Our greenhouses in the Andean valley" class="size-full -scale-x-100 object-cover" />
+          <img appImgSkeleton appImgFallback id="farm-story-image-main" [src]="c.story.images.main" alt="Our greenhouses in the Andean valley" class="size-full object-cover" />
         </div>
         <div class="absolute left-[51.4%] top-[48.9%] h-[51.1%] w-[48.6%] overflow-hidden rounded-2xl bg-[#dcdcdc] shadow-[0_8px_12px_6px_rgba(0,0,0,0.15),0_4px_4px_rgba(0,0,0,0.3)]">
-          <img appImgFallback id="farm-story-image-detail" [src]="c.story.images.detail" alt="Freshly cut roses" class="size-full object-cover" />
+          <img appImgSkeleton appImgFallback id="farm-story-image-detail" [src]="c.story.images.detail" alt="Freshly cut roses" class="size-full object-cover" />
         </div>
       </div>
 
@@ -30,9 +30,9 @@
         <h2 id="farm-story-title" class="font-display text-[30px] leading-9 tracking-[-0.5px] text-ink md:text-4xl">{{ c.story.title }}</h2>
         <p id="farm-story-paragraph" class="mt-[22px] text-base leading-6 text-muted">{{ c.story.text }}</p>
         <h3 id="farm-growing-title" class="mt-[39px] font-display text-2xl leading-9 tracking-[-0.5px] text-ink">{{ c.story.growing.title }}</h3>
-        <p id="farm-growing-intro" class="text-base leading-6 text-muted">{{ c.story.growing.intro }}</p>
+        @if (c.story.growing.intro) { <p id="farm-growing-intro" class="text-base leading-6 text-muted">{{ c.story.growing.intro }}</p> }
         <ul id="farm-growing-list" class="mt-6 list-disc pl-6 text-base leading-6 text-muted">
-          @for (point of c.story.growing.points; track point.label) {
+          @for (point of c.story.growing.points; track $index) {
             <li [id]="'farm-growing-' + (point.label | slug)">{{ point.label }}: {{ point.text }}</li>
           }
         </ul>
@@ -42,7 +42,7 @@
     <!-- Pilares -->
     <section id="farm-pillars" aria-label="Practices, mission and purpose" class="mt-14 md:mt-[77px]">
       <ul class="mx-auto grid max-w-[1170px] gap-4 md:grid-cols-3 xl:ml-[157px] xl:gap-x-[15px]">
-        @for (pillar of c.pillars; track pillar.title) {
+        @for (pillar of c.pillars; track $index) {
           @let key = 'farm-pillar-' + (pillar.title | slug);
           <li [id]="key" class="flex flex-col gap-5 rounded border border-olive px-[26px] py-10 md:min-h-[306px] md:pl-[27px] md:pt-[50px]">
             <h2 [id]="key + '-title'" class="font-display text-2xl leading-9 tracking-[-0.5px] text-ink">{{ pillar.title }}</h2>
@@ -62,9 +62,9 @@
     <section id="farm-difference" aria-labelledby="farm-difference-title" class="mt-16 flex flex-col gap-10 md:mt-20 lg:flex-row lg:items-center lg:gap-[88px] xl:ml-[145px]">
       <div class="min-w-0 lg:w-[557px] lg:shrink-0">
         <h2 id="farm-difference-title" class="font-display text-2xl leading-9 tracking-[-0.5px] text-ink">{{ c.difference.title }}</h2>
-        <p id="farm-difference-intro" class="text-base leading-6 text-muted">{{ c.difference.intro }}</p>
+        @if (c.difference.intro) { <p id="farm-difference-intro" class="text-base leading-6 text-muted">{{ c.difference.intro }}</p> }
         <div id="farm-difference-list" class="mt-[42px] lg:w-[556px]">
-          @for (item of c.difference.items; track item.title; let i = $index) {
+          @for (item of c.difference.items; track $index; let i = $index) {
             @let key = 'farm-difference-' + (item.title | slug);
             @let open = openItem() === i;
             <div [id]="key" class="border-b border-divider" [class.mt-6]="i > 0">
@@ -83,7 +83,7 @@
         </div>
       </div>
       <div class="mx-auto aspect-[525/528] w-full max-w-[525px] overflow-hidden rounded-2xl bg-[#e8e8e8] lg:mx-0 lg:w-[525px]">
-        <img appImgFallback id="farm-difference-image" [src]="c.difference.image" alt="A member of our team holding freshly cut roses" class="size-full object-cover" />
+        <img appImgSkeleton appImgFallback id="farm-difference-image" [src]="c.difference.image" alt="A member of our team holding freshly cut roses" class="size-full object-cover" />
       </div>
     </section>
   </div>
@@ -102,12 +102,14 @@
         }
       </div>
       <ul id="farm-videos-list" class="grid gap-4 sm:grid-cols-3 lg:gap-[22px]">
-        @for (video of c.videos.items; track video.title) {
+        @for (video of c.videos.items; track $index) {
           @let key = 'farm-video-' + (video.title | slug);
           <li [id]="key">
             <a [href]="safeUrl(video.url)" target="_blank" rel="noopener noreferrer" [attr.aria-label]="video.title + ' (YouTube, opens in a new tab)'"
               class="group relative block aspect-[246/169] overflow-hidden rounded-lg bg-[#5a5a5a] lg:w-[246px]">
-              <img appImgFallback [id]="key + '-image'" [src]="video.thumbnail" alt="" class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              @if (video.thumbnail) {
+                <img appImgSkeleton appImgFallback [id]="key + '-image'" [src]="video.thumbnail" alt="" class="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              }
               <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/25">
                 <i class="ph ph-play text-2xl text-white"></i>
               </span>

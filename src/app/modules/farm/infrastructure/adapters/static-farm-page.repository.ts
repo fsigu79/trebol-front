@@ -6,7 +6,7 @@ const IMG = 'images/farm';
 /** Canal de YouTube: reemplazar por el real (mientras, los videos llevan al buscador de YouTube). */
 const CHANNEL = 'https://www.youtube.com/results?search_query=Trebol+Roses+Ecuador';
 
-/** Contenido del diseño. Para editarlo desde el admin, otro adaptador del mismo puerto (farm.providers.ts). */
+/** Contenido del diseño: se usa tal cual si el backend falla, y debajo de lo editado en el admin. */
 @Injectable()
 export class StaticFarmPageRepository extends FarmPageRepository {
   override async get(): Promise<FarmPageContent> {
@@ -77,9 +77,9 @@ export class StaticFarmPageRepository extends FarmPageRepository {
         text: 'A closer look at how our flowers are grown and packed.',
         channel: { label: 'Visit Our YouTube Channel', url: CHANNEL },
         items: [
-          { title: 'Inside our greenhouses', thumbnail: `${IMG}/video-1.jpg`, url: CHANNEL },
-          { title: 'Harvesting our roses', thumbnail: `${IMG}/video-2.jpg`, url: CHANNEL },
-          { title: 'Our valley in the Andes', thumbnail: `${IMG}/video-3.jpg`, url: CHANNEL },
+          { title: 'Inside our greenhouses', thumbnail: '', url: CHANNEL },
+          { title: 'Harvesting our roses', thumbnail: '', url: CHANNEL },
+          { title: 'Our valley in the Andes', thumbnail: '', url: CHANNEL },
         ],
       },
       closing: {
