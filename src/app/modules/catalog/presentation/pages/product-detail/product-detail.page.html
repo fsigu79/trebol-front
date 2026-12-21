@@ -115,9 +115,9 @@
           @if (p.boxes.length) {
             <section id="product-packing" aria-labelledby="product-packing-title" class="rounded border border-line px-[22px] pb-[38px] pt-[13px]">
               <h2 id="product-packing-title" class="text-base font-medium leading-6 text-black">Available Packing</h2>
-              <ul id="product-packing-list" class="mt-5 grid grid-cols-2 gap-y-6 sm:flex sm:flex-wrap sm:gap-x-14 sm:pl-[19px]">
+              <ul id="product-packing-list" class="mt-5 grid grid-cols-2 gap-y-6 sm:grid-cols-4 sm:pl-[19px]">
                 @for (b of p.boxes; track $index) {
-                  <li [id]="'product-box-' + (b.name + ' ' + b.stemsPerBox | slug)" class="flex flex-col items-center sm:w-20">
+                  <li [id]="'product-box-' + (b.name + ' ' + b.stemsPerBox | slug)" class="flex flex-col items-center">
                     <i aria-hidden="true" class="ph ph-package text-[30px] leading-none text-black"></i>
                     <span class="mt-4 text-center text-xs leading-[14px] text-black">
                       <span class="block whitespace-nowrap font-semibold">{{ b.name }}</span>
