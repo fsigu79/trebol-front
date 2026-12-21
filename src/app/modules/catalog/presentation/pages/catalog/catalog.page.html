@@ -218,14 +218,14 @@
                 @let inQuote = quote.has(product.id);
                 <li [id]="key" class="group relative">
                   <a [id]="key + '-card'" [routerLink]="productPath(product)" class="block h-full overflow-hidden rounded border border-line bg-white transition-shadow hover:shadow-[0_6px_20px_rgba(0,0,0,0.06)]">
-                    <div [id]="key + '-media'" class="relative flex aspect-[217/249] items-center justify-center overflow-hidden bg-[#f5f5f5]">
+                    <div [id]="key + '-media'" class="relative flex aspect-square items-center justify-center overflow-hidden bg-[#f5f5f5]">
                       <img
                         appMedia appImgSkeleton appImgFallback
                         [id]="key + '-image'"
                         [src]="product.imageUrl"
                         sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 50vw"
                         [alt]="product.name"
-                        class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        class="size-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
                     <h3 [id]="key + '-title'" class="flex min-h-[50px] items-center justify-center px-2 py-2 text-center text-sm font-medium leading-[19px] text-black group-hover:text-brand md:text-base">
@@ -233,7 +233,7 @@
                     </h3>
                   </a>
                   <!-- Add to Quote: sobre la foto; aparece al pasar el mouse (siempre en pantallas táctiles o si ya está en la lista) -->
-                  <div class="pointer-events-none absolute inset-x-px top-px flex aspect-[217/249] items-end justify-center pb-3">
+                  <div class="pointer-events-none absolute inset-x-px top-px flex aspect-square items-end justify-center pb-3">
                     <button
                       [id]="key + '-quote'"
                       type="button"
@@ -298,7 +298,7 @@
           <ul id="catalog-grid-skeleton" aria-busy="true" aria-label="Loading products" class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:mt-[35px] lg:gap-x-8 xl:grid-cols-4 xl:gap-x-[53px] xl:gap-y-12">
             @for (i of skeletonCards; track i) {
               <li>
-                <span class="skeleton aspect-[217/249] rounded-b-none"></span>
+                <span class="skeleton aspect-square rounded-b-none"></span>
                 <span class="skeleton mx-auto mt-4 h-4 w-3/4"></span>
               </li>
             }

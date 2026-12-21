@@ -50,7 +50,7 @@
                     [attr.aria-current]="i === selected() ? 'true' : null"
                     (click)="select(i)"
                   >
-                    <img appMedia appImgSkeleton appImgFallback [src]="image.url" sizes="90px" alt="" class="size-[90px] bg-[#f5f5f5] object-cover" />
+                    <img appMedia appImgSkeleton appImgFallback [src]="image.url" sizes="90px" alt="" class="size-[90px] bg-[#f5f5f5] object-contain" />
                   </button>
                 </li>
               }
