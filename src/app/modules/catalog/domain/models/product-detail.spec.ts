@@ -26,9 +26,9 @@ describe('productPath', () => {
 describe('bunchesLabel', () => {
   const box = { boxTypeId: 'qb', name: 'QB 90CM', detail: 'Quarter box', stemsPerBox: 350 };
 
-  it('tallos por bunch × número de bunches', () => {
-    expect(bunchesLabel({ ...box, stemsPerBunch: 25 })).toBe('25 stems × 14 bunches');
-    expect(bunchesLabel({ ...box, stemsPerBox: 25, stemsPerBunch: 25 })).toBe('25 stems × 1 bunch');
+  it('número de bunches y tallos por bunch', () => {
+    expect(bunchesLabel({ ...box, stemsPerBunch: 25 })).toEqual(['14 bunches', '25 stems per bunch']);
+    expect(bunchesLabel({ ...box, stemsPerBox: 25, stemsPerBunch: 25 })).toEqual(['1 bunch', '25 stems per bunch']);
   });
 
   it('sin bunch (rosas) o con datos que no cuadran no muestra nada', () => {

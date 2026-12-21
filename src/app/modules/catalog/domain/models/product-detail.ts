@@ -40,12 +40,15 @@ export interface ProductDetailBox {
   stemsPerBunch: number | null;
 }
 
-/** "25 stems × 14 bunches" para flores por bunch; null si la caja no se vende por bunch. */
-export function bunchesLabel(box: ProductDetailBox): string | null {
+/**
+ * Flores por bunch: ["14 bunches", "25 stems per bunch"] (dos líneas cortas para la columna de la caja);
+ * null si la caja no se vende por bunch.
+ */
+export function bunchesLabel(box: ProductDetailBox): [string, string] | null {
   const perBunch = box.stemsPerBunch;
   if (!perBunch || box.stemsPerBox % perBunch !== 0) return null;
   const bunches = box.stemsPerBox / perBunch;
-  return `${perBunch} stems × ${bunches} ${bunches === 1 ? 'bunch' : 'bunches'}`;
+  return [`${bunches} ${bunches === 1 ? 'bunch' : 'bunches'}`, `${perBunch} ${perBunch === 1 ? 'stem' : 'stems'} per bunch`];
 }
 
 /** Párrafos de la descripción (sin vacíos). */

@@ -125,7 +125,10 @@
                         <span class="block whitespace-nowrap">{{ b.detail }}</span>
                       }
                       @if (bunches(b); as label) {
-                        <span [id]="'product-box-' + (b.name + ' ' + b.stemsPerBox | slug) + '-bunches'" class="product-box-bunches mt-1 block whitespace-nowrap text-black/60">{{ label }}</span>
+                        <span [id]="'product-box-' + (b.name + ' ' + b.stemsPerBox | slug) + '-bunches'" class="product-box-bunches mt-1 block text-black/60">
+                          <span class="block whitespace-nowrap">{{ label[0] }}</span>
+                          <span class="block whitespace-nowrap">{{ label[1] }}</span>
+                        </span>
                       }
                     </span>
                   </li>
