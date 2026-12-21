@@ -41,6 +41,9 @@ export class ProductDetailPage {
   });
 
   protected readonly paragraphs = computed(() => descriptionParagraphs(this.product.value()?.description ?? null));
+  protected readonly longParagraphs = computed(() =>
+    descriptionParagraphs(this.product.value()?.longDescription ?? null),
+  );
   protected readonly categoryQuery = computed(() => {
     const category = this.product.value()?.category;
     return category ? { category: slugify(category.name) } : null;

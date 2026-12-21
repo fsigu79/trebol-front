@@ -19,6 +19,8 @@ export interface ProductDetail {
   subtitle: string | null;
   /** Texto plano; los párrafos van separados por una línea en blanco. */
   description: string | null;
+  /** Long description, shown below the details. Plain text; paragraphs separated by a blank line. */
+  longDescription: string | null;
   /** Tabla "Detail / Value", en el orden del admin. */
   specs: { label: string; value: string }[];
   /** Galería en orden: la primera es la principal. */

@@ -27,8 +27,14 @@ export class HttpCatalogProductsRepository extends CatalogProductsRepository {
     try {
       return await firstValueFrom(
         this.http
-          .get<ProductDetail>(`${this.baseUrl}/products/catalog/${encodeURIComponent(slug)}`)
-          .pipe(timeout(TIMEOUT_MS)),
+          .get<Omit<ProductDetail, 'longDescription'> & { longDescription?: string | null }>(
+            `${this.baseUrl}/products/catalog/${encodeURIComponent(slug)}`,
+          )
+          // A backend without the long description doesn't send it.
+          .pipe(
+            timeout(TIMEOUT_MS),
+            map((detail) => ({ ...detail, longDescription: detail.longDescription ?? null })),
+          ),
       );
     } catch (error) {
       if (error instanceof HttpErrorResponse && error.status === 404) return null;
