@@ -167,14 +167,6 @@
             }
           </button>
         </div>
-
-        @if (longParagraphs().length) {
-          <div id="product-long-description" class="mt-[42px] flex max-w-[578px] flex-col gap-3 text-sm leading-6 text-black">
-            @for (paragraph of longParagraphs(); track $index) {
-              <p>{{ paragraph }}</p>
-            }
-          </div>
-        }
       </section>
     </div>
   } @else if (product.error()) {
