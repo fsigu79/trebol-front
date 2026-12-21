@@ -28,7 +28,24 @@ export interface ProductDetail {
   category: { id: string; name: string } | null;
   colors: { id: string; name: string; hex: string }[];
   stemLengths: { id: string; label: string; detail: string | null }[];
-  boxes: { boxTypeId: string; name: string; detail: string | null; stemsPerBox: number }[];
+  boxes: ProductDetailBox[];
+}
+
+/** Caja del producto; stemsPerBunch solo en flores que se venden por bunch (null en las demás). */
+export interface ProductDetailBox {
+  boxTypeId: string;
+  name: string;
+  detail: string | null;
+  stemsPerBox: number;
+  stemsPerBunch: number | null;
+}
+
+/** "25 stems × 14 bunches" para flores por bunch; null si la caja no se vende por bunch. */
+export function bunchesLabel(box: ProductDetailBox): string | null {
+  const perBunch = box.stemsPerBunch;
+  if (!perBunch || box.stemsPerBox % perBunch !== 0) return null;
+  const bunches = box.stemsPerBox / perBunch;
+  return `${perBunch} stems × ${bunches} ${bunches === 1 ? 'bunch' : 'bunches'}`;
 }
 
 /** Párrafos de la descripción (sin vacíos). */

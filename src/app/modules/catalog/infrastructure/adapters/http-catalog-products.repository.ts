@@ -33,7 +33,12 @@ export class HttpCatalogProductsRepository extends CatalogProductsRepository {
           // A backend without the long description doesn't send it.
           .pipe(
             timeout(TIMEOUT_MS),
-            map((detail) => ({ ...detail, longDescription: detail.longDescription ?? null })),
+            map((detail) => ({
+              ...detail,
+              longDescription: detail.longDescription ?? null,
+              // Un API anterior no envía stemsPerBunch.
+              boxes: detail.boxes.map((b) => ({ ...b, stemsPerBunch: b.stemsPerBunch ?? null })),
+            })),
           ),
       );
     } catch (error) {
