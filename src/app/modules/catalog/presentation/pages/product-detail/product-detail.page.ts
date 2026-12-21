@@ -9,7 +9,7 @@ import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { slugify } from '@shared/utils/slugify';
 import { GetProductDetailUseCase } from '../../../application/use-cases/get-product-detail.use-case';
 import { CATALOG_PATH } from '../../../domain/models/products-menu';
-import { bunchesLabel, descriptionParagraphs, productPath } from '../../../domain/models/product-detail';
+import { descriptionParagraphs, productPath } from '../../../domain/models/product-detail';
 import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 
 /**
@@ -34,7 +34,6 @@ export class ProductDetailPage {
   readonly slug = input.required<string>();
 
   protected readonly catalogPath = CATALOG_PATH;
-  protected readonly bunches = bunchesLabel;
   protected readonly quote = inject(QuoteListStore);
   protected readonly product = resource({
     params: () => this.slug(),
