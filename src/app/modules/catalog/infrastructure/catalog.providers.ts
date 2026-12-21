@@ -6,6 +6,9 @@ import { CatalogProductsRepository } from '../domain/ports/catalog-products.repo
 import { CategoriesRepository } from '../domain/ports/categories.repository';
 import { HttpCatalogProductsRepository } from './adapters/http-catalog-products.repository';
 import { HttpCategoriesRepository } from './adapters/http-categories.repository';
+import { GetCatalogBannerUseCase } from '../application/use-cases/get-catalog-banner.use-case';
+import { CatalogBannerRepository } from '../domain/ports/catalog-banner.repository';
+import { HttpCatalogBannerRepository } from './adapters/http-catalog-banner.repository';
 
 /** Va en app.config: el header (en todas las páginas) usa las categorías, y la página "All Products" el catálogo. */
 export function provideCatalog(): EnvironmentProviders {
@@ -27,6 +30,13 @@ export function provideCatalog(): EnvironmentProviders {
       provide: GetProductDetailUseCase,
       useFactory: (products: CatalogProductsRepository) => new GetProductDetailUseCase(products),
       deps: [CatalogProductsRepository],
+    },
+    // Banner de "All Products" y las categorías: se edita en admin-web (Shop all → Banner).
+    { provide: CatalogBannerRepository, useClass: HttpCatalogBannerRepository },
+    {
+      provide: GetCatalogBannerUseCase,
+      useFactory: (repo: CatalogBannerRepository) => new GetCatalogBannerUseCase(repo),
+      deps: [CatalogBannerRepository],
     },
   ]);
 }

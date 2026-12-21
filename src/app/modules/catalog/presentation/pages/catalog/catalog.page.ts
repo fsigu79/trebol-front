@@ -8,6 +8,8 @@ import { SlugPipe } from '@shared/ui/pipes/slug.pipe';
 import { map } from 'rxjs';
 import { QuoteListStore } from '@modules/quote/presentation/quote-list.store';
 import { GetCatalogUseCase } from '../../../application/use-cases/get-catalog.use-case';
+import { GetCatalogBannerUseCase } from '../../../application/use-cases/get-catalog-banner.use-case';
+import { DEFAULT_CATALOG_BANNER } from '../../../domain/models/catalog-banner';
 import { productPath } from '../../../domain/models/product-detail';
 import {
   CATALOG_SORTS,
@@ -34,15 +36,19 @@ import { MediaImg } from '@shared/ui/media-img/media-img.directive';
 })
 export class CatalogPage {
   private readonly getCatalog = inject(GetCatalogUseCase);
+  private readonly getBanner = inject(GetCatalogBannerUseCase);
   private readonly router = inject(Router);
   private readonly title = inject(Title);
 
   protected readonly sorts = CATALOG_SORTS;
+  protected readonly defaultBanner = DEFAULT_CATALOG_BANNER;
   protected readonly productPath = productPath;
   protected readonly quote = inject(QuoteListStore);
   protected readonly skeletonCards = Array.from({ length: 8 }, (_, i) => i);
 
   protected readonly data = resource({ loader: () => this.getCatalog.execute() });
+  /** Banner editado en el admin; mientras carga, solo el fondo (sin mostrar antes la foto por defecto). */
+  protected readonly banner = resource({ loader: () => this.getBanner.execute() });
 
   protected readonly query = toSignal(
     inject(ActivatedRoute).queryParamMap.pipe(
@@ -80,10 +86,12 @@ export class CatalogPage {
     return (q.category ? 1 : 0) + q.colors.length + q.lengths.length;
   });
 
-  /** Título: la búsqueda, la categoría elegida o "All Products". */
+  /** Título: la búsqueda, la categoría elegida o el del banner ("All Products" por defecto). */
   protected readonly heading = computed(() => {
     const search = this.page()?.search;
-    return search ? `Results for “${search}”` : (this.page()?.categoryName ?? 'All Products');
+    return search
+      ? `Results for “${search}”`
+      : (this.page()?.categoryName ?? this.banner.value()?.title ?? DEFAULT_CATALOG_BANNER.title);
   });
 
   constructor() {

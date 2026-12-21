@@ -1,12 +1,12 @@
 <!-- Banner -->
-<section id="catalog-banner" aria-labelledby="catalog-title" class="relative isolate flex h-[220px] items-center justify-center overflow-hidden md:h-[289px]">
-  <img appMedia priority id="catalog-banner-image" src="images/catalog-banner.jpg" alt="" class="absolute inset-0 -z-10 size-full object-cover" />
+<section id="catalog-banner" aria-labelledby="catalog-title" class="relative isolate flex h-[220px] items-center justify-center overflow-hidden bg-[#3a3a3a] md:h-[289px]">
+  @if (banner.value(); as b) {
+    <img appMedia priority appImgFallback id="catalog-banner-image" [src]="b.image" sizes="100vw" alt="" class="absolute inset-0 -z-10 size-full object-cover" />
+  }
   <div id="catalog-banner-overlay" aria-hidden="true" class="absolute inset-0 -z-10 bg-[#1e1e1e]/55"></div>
   <div id="catalog-banner-content" class="px-4 text-center text-white md:-translate-y-1">
     <h1 id="catalog-title" class="font-display text-[36px] leading-[36px] md:text-[46px] md:leading-[46px]">{{ heading() }}</h1>
-    <p id="catalog-subtitle" class="mx-auto mt-3 max-w-[560px] md:mt-0.5 text-[15px] leading-[22px]">
-      Browse our roses, bouquets, flowers and greenery, and build your quote list.
-    </p>
+    <p id="catalog-subtitle" class="mx-auto mt-3 max-w-[560px] md:mt-0.5 text-[15px] leading-[22px]">{{ (banner.value() ?? defaultBanner).subtitle }}</p>
   </div>
 </section>
 
