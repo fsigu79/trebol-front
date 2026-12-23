@@ -67,6 +67,17 @@ export class CatalogPage {
     return p ? pageWindow(p.page, p.pageCount) : [];
   });
 
+  /** Categorías visibles antes de "Show more". */
+  protected readonly categoryLimit = 8;
+  protected readonly showAllCategories = signal(false);
+
+  /** Las primeras 8 y, plegada la lista, también la elegida si queda abajo. */
+  protected readonly visibleCategories = computed(() => {
+    const categories = this.page()?.categories ?? [];
+    if (this.showAllCategories()) return categories;
+    return categories.filter((c, i) => i < this.categoryLimit || c.selected);
+  });
+
   /** Colores visibles antes de "Show more" (el diseño reserva ese espacio). */
   protected readonly colorLimit = 7;
   protected readonly showAllColors = signal(false);

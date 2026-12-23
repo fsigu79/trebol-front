@@ -60,7 +60,7 @@
           @if (page(); as p) {
             <h2 id="catalog-categories-title" class="text-base font-semibold leading-[19px]">Categories</h2>
             <ul id="catalog-categories-list" class="mt-2 lg:mt-7">
-              @for (c of p.categories; track c.slug) {
+              @for (c of visibleCategories(); track c.slug) {
                 <li [id]="'catalog-category-' + c.slug">
                   <a
                     [id]="'catalog-category-' + c.slug + '-link'"
@@ -73,6 +73,22 @@
                 </li>
               }
             </ul>
+            @if (p.categories.length > categoryLimit) {
+              <button
+                id="catalog-categories-show-more"
+                type="button"
+                class="flex items-center gap-1.5 text-xs font-semibold leading-9 text-brand hover:underline"
+                [attr.aria-expanded]="showAllCategories()"
+                aria-controls="catalog-categories-list"
+                (click)="showAllCategories.update((v) => !v)"
+              >
+                @if (showAllCategories()) {
+                  Show less<i aria-hidden="true" class="ph ph-caret-up text-xs"></i>
+                } @else {
+                  Show more ({{ p.categories.length - visibleCategories().length }})<i aria-hidden="true" class="ph ph-caret-down text-xs"></i>
+                }
+              </button>
+            }
 
             <hr id="catalog-filters-divider" class="mt-6 lg:mt-[53px] border-0 border-t-[0.5px] border-[#d9d9d9]" />
 
