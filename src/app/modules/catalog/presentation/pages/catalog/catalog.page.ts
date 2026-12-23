@@ -83,10 +83,10 @@ export class CatalogPage {
 
   protected readonly activeFilterCount = computed(() => {
     const q = this.query();
-    return (q.category ? 1 : 0) + q.colors.length + q.lengths.length;
+    return (q.category || q.section ? 1 : 0) + q.colors.length + q.lengths.length;
   });
 
-  /** Título: la búsqueda, la categoría elegida o el del banner ("All Products" por defecto). */
+  /** Título: la búsqueda, la categoría o sección elegida, o el del banner ("All Products" por defecto). */
   protected readonly heading = computed(() => {
     const search = this.page()?.search;
     return search
@@ -99,7 +99,8 @@ export class CatalogPage {
   }
 
   protected categoryQuery(slug: string | null): Record<string, string | null> {
-    return toQueryParams({ ...this.query(), category: slug, page: 1 });
+    // Elegir (o quitar) una categoría deja de filtrar por la sección del menú.
+    return toQueryParams({ ...this.query(), category: slug, section: null, page: 1 });
   }
 
   protected pageQuery(page: number): Record<string, string | null> {
@@ -121,7 +122,7 @@ export class CatalogPage {
   }
 
   protected clearFilters(): void {
-    this.update({ category: null, colors: [], lengths: [] });
+    this.update({ category: null, section: null, colors: [], lengths: [] });
   }
 
   protected clearSearch(): void {

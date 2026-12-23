@@ -26,10 +26,11 @@ const products = [
 const categories = [{ name: 'Fresh-Cut Roses' }, { name: 'Bouquets' }];
 
 describe('parseCatalogQuery / toQueryParams', () => {
-  it('lee la URL e ignora valores inválidos', () => {
+  it('lee la URL e ignora valores invÃ¡lidos', () => {
     expect(parseCatalogQuery({ category: 'bouquets', color: 'red, pink,red', length: '', sort: 'x', page: '-2' })).toEqual({
       search: '',
       category: 'bouquets',
+      section: null,
       colors: ['red', 'pink'],
       lengths: [],
       sort: 'best-sellers',
@@ -39,8 +40,8 @@ describe('parseCatalogQuery / toQueryParams', () => {
   });
 
   it('omite los valores por defecto y es reversible', () => {
-    expect(toQueryParams(EMPTY_QUERY)).toEqual({ q: null, category: null, color: null, length: null, sort: null, page: null });
-    const q = { search: 'red roses', category: 'bouquets', colors: ['red', 'pink'], lengths: ['50-cm'], sort: 'name-asc' as const, page: 2 };
+    expect(toQueryParams(EMPTY_QUERY)).toEqual({ q: null, category: null, section: null, color: null, length: null, sort: null, page: null });
+    const q = { search: 'red roses', category: 'bouquets', section: null, colors: ['red', 'pink'], lengths: ['50-cm'], sort: 'name-asc' as const, page: 2 };
     expect(parseCatalogQuery(toQueryParams(q))).toEqual(q);
   });
 });
@@ -59,19 +60,19 @@ describe('buildCatalogPage', () => {
     expect(desc.products.map((p) => p.name)).toEqual(['Cupid Love', 'Bouquet Joy', 'Alba']);
   });
 
-  it('filtra por categoría, color y largo, y cuenta cada filtro con los demás aplicados', () => {
+  it('filtra por categorÃ­a, color y largo, y cuenta cada filtro con los demÃ¡s aplicados', () => {
     const page = buildCatalogPage(products, categories, { ...EMPTY_QUERY, category: 'fresh-cut-roses', colors: ['white'] });
     expect(page.products.map((p) => p.name)).toEqual(['Cupid Love', 'Alba']);
     expect(page.categoryName).toBe('Fresh-Cut Roses');
     expect(page.categories.find((c) => c.selected)?.slug).toBe('fresh-cut-roses');
-    // Colores: dentro de la categoría, sin el filtro de color
-    // (más productos primero; empate por nombre)
+    // Colores: dentro de la categorÃ­a, sin el filtro de color
+    // (mÃ¡s productos primero; empate por nombre)
     expect(page.colors.map((c) => [c.slug, c.count, c.selected])).toEqual([
       ['white', 2, true],
       ['pink', 1, false],
       ['red', 1, false],
     ]);
-    // Largos: categoría + color white, orden natural (50 < 60 < 100)
+    // Largos: categorÃ­a + color white, orden natural (50 < 60 < 100)
     expect(page.lengths.map((l) => [l.label, l.count])).toEqual([
       ['50 CM', 1],
       ['60 CM', 2],
@@ -86,12 +87,41 @@ describe('buildCatalogPage', () => {
     expect(page.colors.find((c) => c.slug === 'white')).toMatchObject({ count: 0, selected: true, hex: '#FFFFFF' });
   });
 
-  it('pagina y corrige una página fuera de rango', () => {
+  it('pagina y corrige una pÃ¡gina fuera de rango', () => {
     const many = Array.from({ length: 35 }, (_, i) => product(`P${i + 1}`));
     const second = buildCatalogPage(many, categories, { ...EMPTY_QUERY, page: 2 });
     expect(second).toMatchObject({ page: 2, pageCount: 3, from: 17, to: 32, total: 35 });
     const tooFar = buildCatalogPage(many, categories, { ...EMPTY_QUERY, page: 9 });
     expect(tooFar).toMatchObject({ page: 3, from: 33, to: 35 });
+  });
+});
+
+describe('buildCatalogPage por secciÃ³n del menÃº (?section=)', () => {
+  const withSections = [
+    { name: 'Fresh-Cut Roses', section: 'Roses' },
+    { name: 'Garden Roses', section: 'Roses' },
+    { name: 'Bouquets', section: 'Bouquets' },
+    { name: 'Others', section: null },
+  ];
+  const garden = product('Garden Joy', { category: { id: 'k3', name: 'Garden Roses' } });
+
+  it('muestra los productos de todas las categorÃ­as de la secciÃ³n, con su nombre de tÃ­tulo', () => {
+    const page = buildCatalogPage([...products, garden], withSections, { ...EMPTY_QUERY, section: 'roses' });
+    expect(page.products.map((p) => p.name).sort()).toEqual(['Alba', 'Cupid Love', 'Garden Joy']);
+    expect(page.categoryName).toBe('Roses');
+    expect(page.hasFilters).toBe(true);
+  });
+
+  it('si hay categorÃ­a, manda la categorÃ­a; una secciÃ³n que no existe no deja productos', () => {
+    const page = buildCatalogPage([...products, garden], withSections, { ...EMPTY_QUERY, section: 'roses', category: 'garden-roses' });
+    expect(page.products.map((p) => p.name)).toEqual(['Garden Joy']);
+    expect(page.categoryName).toBe('Garden Roses');
+    expect(buildCatalogPage(products, withSections, { ...EMPTY_QUERY, section: 'nope' }).total).toBe(0);
+  });
+
+  it('lee ?section= y no la repite en la URL si hay categorÃ­a', () => {
+    expect(parseCatalogQuery({ section: ' roses ' }).section).toBe('roses');
+    expect(toQueryParams({ ...EMPTY_QUERY, section: 'roses', category: 'bouquets' })['section']).toBeNull();
   });
 });
 
@@ -107,7 +137,7 @@ describe('pageWindow', () => {
   });
 });
 
-describe('buildCatalogPage con búsqueda (?q=)', () => {
+describe('buildCatalogPage con bÃºsqueda (?q=)', () => {
   it('filtra por el texto, y los conteos de filtros la respetan', () => {
     const all = buildCatalogPage(products, categories, EMPTY_QUERY);
     const page = buildCatalogPage(products, categories, { ...EMPTY_QUERY, search: products[0].name });
@@ -119,7 +149,7 @@ describe('buildCatalogPage con búsqueda (?q=)', () => {
     expect(colorTotal).toBeLessThanOrEqual(all.colors.reduce((n, c) => n + c.count, 0));
   });
 
-  it('sin coincidencias, vacío; con espacios solamente, sin búsqueda', () => {
+  it('sin coincidencias, vacÃ­o; con espacios solamente, sin bÃºsqueda', () => {
     expect(buildCatalogPage(products, categories, { ...EMPTY_QUERY, search: 'zzzz' }).total).toBe(0);
     expect(buildCatalogPage(products, categories, { ...EMPTY_QUERY, search: '   ' }).search).toBeNull();
   });

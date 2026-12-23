@@ -1,6 +1,6 @@
-import { PublishedCategory } from '../models/products-menu';
+import { PublishedMenu } from '../models/products-menu';
 
-/** Puerto: categorías activas (backend GET /categories/published). */
+/** Puerto: categorías activas y secciones del menú (backend GET /categories/published). */
 export abstract class CategoriesRepository {
-  abstract getPublished(): Promise<PublishedCategory[]>;
+  abstract getPublished(): Promise<PublishedMenu>;
 }

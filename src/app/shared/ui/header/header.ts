@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { CATALOG_PATH, type ProductsMenuLink } from '@modules/catalog/domain/models/products-menu';
+import { CATALOG_PATH, type ProductsMenuSection } from '@modules/catalog/domain/models/products-menu';
 import { SITE, SiteLink } from '@core/config/site.config';
 import { SlugPipe } from '../pipes/slug.pipe';
 import { Logo } from '../logo/logo';
@@ -22,8 +22,11 @@ interface NavItem extends SiteLink {
 export class Header {
   protected readonly nav: readonly NavItem[] = SITE.nav;
   protected readonly open = signal(false);
-  /** "All Products" y las categorías activas; vacío mientras carga (Products queda como enlace simple). */
-  readonly productsMenu = input<ProductsMenuLink[]>([]);
+  /**
+   * Columnas del menú "Products" (secciones con sus categorías). Vacío mientras carga o si no hay
+   * secciones: Products queda como enlace simple a Shop all.
+   */
+  readonly productsMenu = input<ProductsMenuSection[]>([]);
   /** Productos en la lista de cotización (globo sobre el ícono). */
   readonly quoteCount = input(0);
   /** Buscador abierto (lo dibuja la app, debajo del header). */
@@ -46,23 +49,48 @@ export class Header {
     return path === CATALOG_PATH || path.startsWith(`${CATALOG_PATH}/`);
   });
 
-  protected closeSubmenu(trigger: HTMLElement): void {
-    if (!this.submenuOpen()) return;
+  /** Enlace "Products" del nav, para devolverle el foco al cerrar con Escape. */
+  protected readonly productsTrigger = viewChild<ElementRef<HTMLElement>>('trigger');
+  private closeTimer: ReturnType<typeof setTimeout> | undefined;
+
+  protected openMenu(): void {
+    clearTimeout(this.closeTimer);
+    this.submenuOpen.set(true);
+  }
+
+  /** Espera un poco antes de cerrar: entre "Products" y el panel hay un espacio que el mouse cruza. */
+  protected closeMenuSoon(): void {
+    clearTimeout(this.closeTimer);
+    this.closeTimer = setTimeout(() => this.submenuOpen.set(false), 150);
+  }
+
+  /** Cierra el menú al elegir un enlace (la navegación la hace el routerLink). */
+  protected closeMenu(): void {
+    clearTimeout(this.closeTimer);
     this.submenuOpen.set(false);
-    trigger.focus();
+  }
+
+  protected closeSubmenu(trigger: HTMLElement | ElementRef<HTMLElement> | undefined): void {
+    if (!this.submenuOpen()) return;
+    this.closeMenu();
+    (trigger instanceof ElementRef ? trigger.nativeElement : trigger)?.focus();
   }
 
   /** En pantallas táctiles no hay "mouse fuera": se cierra al tocar cualquier otra parte. */
   protected closeOnOutsideClick(event: MouseEvent): void {
-    if (!this.submenuOpen()) return;
-    const item = document.getElementById('header-nav-item-products');
-    if (!item?.contains(event.target as Node)) this.submenuOpen.set(false);
+    if (this.submenuOpen() && !this.insideMenu(event.target as Node)) this.closeMenu();
   }
 
-  /** Al salir con Tab del submenú, se cierra. */
+  /** Al salir con Tab de "Products" y su panel, se cierra. */
   protected closeIfFocusLeaves(event: FocusEvent): void {
-    const item = event.currentTarget as HTMLElement;
-    if (!item.contains(event.relatedTarget as Node | null)) this.submenuOpen.set(false);
+    if (!this.insideMenu(event.relatedTarget as Node | null)) this.closeMenu();
+  }
+
+  private insideMenu(node: Node | null): boolean {
+    if (!node) return false;
+    return ['header-nav-item-products', 'header-products-menu'].some((id) =>
+      document.getElementById(id)?.contains(node),
+    );
   }
 
   protected toggle(): void {
